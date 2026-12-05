@@ -9,65 +9,87 @@ document. If you change the code, change this file in the same commit.
 
 ---
 
-## A. Overall design
+## A. Editorial design
 
-An English-only, compact editorial personal website. There is no second
-language, and no translation layer to keep in step.
+Use the approved full-site V5 design. The English-language homepage leads
+with the introduction and latest writing, followed by selected projects.
+Shared layout and interaction styles live in `app/editorial.css` and
+`app/page-patterns.css`. Palette, measure, spacing and type tokens live in
+`app/design-tokens.css` and feed the existing Tailwind utilities.
 
-**Writing is the primary content.** The home page runs introduction → Latest
-writing → Selected projects, in that order. Projects are visible but secondary:
-they sit below the writing, reuse the same card proportions, and take no extra
-emphasis. Do not promote them above the writing.
+### Light and dark tokens
 
-The surfaces are neutral: white page, charcoal headings, muted grey secondary
-text, with a warm off-white sidebar. One restrained burnt-orange accent carries
-links, focus rings, the active navigation item and the category filter. The
-three muted category colours (§E) are the only other colour in the interface,
-and they are limited semantic accents — never decoration.
-
-Not wanted: a general redesign, a large hero, glossy or 3D effects, decorative
-gradients, neon, or a second accent colour. The one gradient on the site is the
-single static `hero-glow` tint behind the home heading.
-
-### Layout
-
-| Thing | Value | Where |
+| Role | Light | Dark |
 |---|---|---|
-| Content column | `max-w-[760px]`, centred | `app/layout.tsx` |
-| Column gutters | 16px, 20px from 640px, 32px from 1024px | `px-4 sm:px-5 lg:px-8` |
-| Sidebar | fixed, 240px (`w-60`), from 1024px up | `components/site-shell.tsx` |
-| Below 1024px | sidebar hidden; compact sticky header with a disclosure menu | same |
-| Card | `rounded-[10px]`, 1px border, `p-4`, `space-y-3` between cards | `components/post-card.tsx` |
+| Page | `#FCFBFA` | `#131210` |
+| Sidebar | `#F5F3EE` | `#171614` |
+| Card and interactive surface | `#F7F5F0` | `#1B1A17` |
+| Hover surface | `#F1EDE5` | `#22201C` |
+| Icon, tag-adjacent and code tint | `#EFECE5` | `#24221E` |
+| Primary text | `#1C1A17` | `#F2EFE9` |
+| Body text | `#3D3933` | `#D2CDC3` |
+| Secondary text | `#5C574F` | `#A6A095` |
+| Metadata and caption text | `#706A61` | `#8E887E` |
+| Decorative separator | `#A49D92` | `#57524A` |
+| Borders and rules | `#E9E4DB` | `#272521` |
+| Strong border | `#D6CFC2` | `#3C3831` |
+| Accent and focus | `#C2410C` | `#F28C4B` |
+| Accent text on warm tints | `#9E3408` | `#F28C4B` |
 
-### Breakpoints
+The homepage uses an unadorned page background. The active navigation, links
+and interaction states use the orange accent. On tinted light surfaces, the
+existing darker orange is used for active navigation and filter text, hovered
+project titles and code annotations to maintain at least 4.5:1 contrast. Semantic category colors are
+limited to the named category indicator.
 
-`xs` 400px (custom — narrow phones restack the card), `sm` 640px, `md` 768px,
-`lg` 1024px (the sidebar threshold). `xs` is defined in `tailwind.config.ts`;
-the rest are Tailwind defaults.
+### Layout and spacing
+
+| Component | Dimensions |
+|---|---|
+| Main and footer | Centered in the space beside the sidebar, with a matching 780px maximum inner width |
+| Horizontal gutters | 20px on phones, 32px from 640px, 40px from 1024px |
+| Sidebar | Fixed from 1024px. 248px wide through 1279px and 256px from 1280px. Contact, social and theme controls sit at the bottom. |
+| Responsive navigation | 56px sticky header below 1024px. Full inline navigation at 768–1023px, keyboard-operable disclosure below 768px. |
+| Core spacing | 4, 8, 12, 16, 20, 24, 32 and 48px |
+| Corners | 6px small, 8px medium, 10px large |
+| Footer | Same gutters and center as main, with a 1px top rule and 22px above the copyright and domain |
+
+The shell uses the existing route and theme state. A skip link puts focus on
+main content. Focus uses a 2px orange outline with a 2px offset. Opening the
+phone menu focuses the first link, and Escape closes it and restores focus.
+Reduced motion removes spatial transitions for navigation and preserves the
+Books component’s reduced-motion controls.
 
 ### Typography
 
-Inter, loaded through `next/font/google` as `--font-geist-sans`.
+Inter variable is self-hosted through `next/font/google`. Code and hostnames
+use the system monospace stack. The Books shelf retains its own spine fonts.
 
-Code uses the platform's monospace face (`ui-monospace`, SF Mono, Menlo,
-Consolas, … in `tailwind.config.ts`) — no web font is downloaded for it. Code
-blocks are 14px; inline code is 0.84em at normal weight so it sits level with
-Inter body text.
-
-| Role | Size |
+| Role | Size and weight |
 |---|---|
-| Page / article h1 | 32px, 40px from 640px |
-| Home section heading | 21px |
-| Informational page section heading (`components/legal-page.tsx`) | 21px, weight 600 |
-| Card title | 17px, 18px from 640px |
-| Body and card blurb | 16px body, 14.5px blurb |
-| Article body | 17px / 1.68 line-height, 18px / 1.72 from 640px |
-| Article lead (first paragraph) | 18.5px, 20px from 640px; 1.6 line-height; foreground at 86% |
-| Article h2 / h3 | 23px / 19px, 27px / 21px from 640px |
-| Figure caption | 13.5px / 1.5, muted grey |
-| Card metadata | 12.5px |
-| Category badge | 13px, weight 500 |
-| Topic tag | 12px, weight 500 |
+| Page and article headline | 30px on phones, 36px from 640px, weight 600 |
+| Section heading | 20px, weight 600, sentence case |
+| Writing row title | 17px regular and 19.5px featured on phones, 18px and 22px from 640px, weight 600 |
+| Project card title | 16.5px, weight 600 |
+| Introduction | 16px on phones, 16.5px from 640px, up to 56ch |
+| Writing excerpt | 14.5px regular, 15px featured. The featured description uses up to 62ch. |
+| Metadata, category and tags | 12.5px metadata, weight 550 category, 12px weight 500 tags |
+| Article body | 17px / 1.68 on phones, 18px / 1.72 from 640px |
+| Article lead | 18.5px on phones, 20px from 640px |
+| Article h2 / h3 | 23px / 19px on phones, 27px / 21px from 640px, weight 600 |
+| Caption | 13.5px / 1.5 |
+| Fenced and inline code | 14px fenced, 0.84em inline at normal weight |
+
+### Editorial writing rows
+
+Home shows full summaries when authored, falling back to the excerpt. Writing
+uses the canonical excerpt with a two-line visual clamp while the full text
+remains in the markup. Article titles and metadata can wrap. The full row is
+one link with a focus outline and a color change on hover. Dividers and
+right-aligned covers distinguish neighboring entries. Archive links sit next
+to their homepage section headings. Writing loads article routes on activation
+to limit background transfers on the long archive. The homepage retains its
+default link prefetching.
 
 ### Article reading layout
 
@@ -77,9 +99,9 @@ special Markdown or frontmatter to get it.
 
 | Thing | Value |
 |---|---|
-| Reading measure | **640px**, centred in the 696px column. The back link, header, cover and running text all share it, so they start on one edge |
-| Wide content | figures, diagrams and code blocks (`.article-wide`) take the full column (696px beside the sidebar), centred on the same axis |
-| Mobile | measure and column coincide: 358px at a 390px viewport |
+| Reading measure | **640px**, centred in the 780px column. The back link, header, cover and running text all share it, so they start on one edge |
+| Wide content | figures, diagrams and code blocks (`.article-wide`) take the full column (up to 780px beside the sidebar), centred on the same axis |
+| Mobile | measure and column coincide: 350px at a 390px viewport |
 | Paragraphs | **8px** between consecutive paragraphs; 1.2em before any other element, and after the lead |
 | Before h2 / after h2 | 2em / 0.55em of the heading size (54px / 15px desktop) |
 | Before h3 / after h3 | 1.7em / 0.45em of the heading size |
@@ -91,8 +113,7 @@ special Markdown or frontmatter to get it.
 Captions come only from a Markdown image title (`![alt](src "Caption")`). Alt
 text is never shown as a caption.
 
-Corner radius token `--radius` is `0.75rem`. Cards and the article cover use a
-literal `10px` instead, which is the established card radius.
+The article cover uses the established 10px radius. The table wrapper and wide code blocks scroll horizontally within the article and can receive keyboard focus.
 
 ### Code blocks
 
@@ -159,26 +180,25 @@ Do not regenerate or swap an approved image without being asked.
 | Export | 768×768 WebP | 1280×720 WebP (16:9) |
 | Used on | home page, Writing index | article detail |
 | Declared intrinsic | 768×768 | 1280×720 |
-| Rendered at | 80px desktop / 64px mobile tile | up to 640px desktop |
+| Rendered at | 124px featured / 80px regular from 640px. 72px / 68px below 640px. | up to 640px desktop |
 | Loading | `loading="lazy"` | `priority` |
 
 Both live in `public/images/covers/`.
 
-- The listing tile is an **outer box** of 80px (desktop) / 64px (mobile); its
-  1px border leaves the image itself 78px / 62px. The `width`/`height` on the
-  `<Image>` declare the file's own 768×768 — they are the intrinsic size, not
-  the display size, which the tile sets in CSS. Keep the two in step: if the
-  export size changes, change these attributes with it.
+- The listing thumbnail is a square outer frame with an 8px radius and a 1px
+  border. The same image is served in both themes. The 768×768 intrinsic
+  declaration describes the square composition and lets CSS determine the
+  display size. Existing optimized source files may be smaller square exports.
 - The article cover is capped at **640px** on desktop — the same reading
   measure as the header and body text, so all three share a left edge. On mobile it uses the
   **full available article-content width** — there is deliberately no fixed
-  320px cap. At a 390px viewport with 16px gutters that width is **358px**.
+  320px cap. At a 390px viewport with 20px gutters that width is **350px**.
 - Aspect ratio is always the file's own. No stretching, no unintended cropping:
   `w-full h-auto` scales it, and the declared width/height give the browser the
   ratio up front so nothing shifts while it loads.
 - The cover is centred with **30px** clear above and below, a subtle 1px border
   and a 10px radius. No shadow, gradient or extra background.
-- Preload comes from Next.js 14's `priority` prop, which emits
+- Preload comes from Next.js's `priority` prop, which emits
   `<link rel="preload" as="image" fetchPriority="high">` and drops the lazy
   attribute. Listing thumbnails stay lazy.
 - **No inversion, recolouring or filters in dark mode.** The file is served as
@@ -211,64 +231,36 @@ Both fields are optional and live in a post's frontmatter
 
 ## E. Category and tag styling
 
-### Category badges
+### Category indicators
 
-One shared component, `components/category-badge.tsx`, used by the home cards,
-the Writing index and the article header — so a category looks identical
-wherever it is named.
+`components/category-badge.tsx` pairs a named 12.5px category label with a
+6px dot. The color identifies the category alongside the text.
 
-Small restrained pills: 24px high, 13px / weight 500, 8px horizontal padding,
-fully rounded. No icons, shadows, gradients or decorative dots. The category
-name is always spelled out, so **colour is never the only identifier**. Dates,
-separators and reading times around them stay neutral grey, and the existing
-metadata order and responsive wrapping are unchanged.
+| Category | Light text / dot | Dark text / dot |
+|---|---|---|
+| Engineering | `#365D7C` / `#4A799E` | `#A3C6E6` / `#7BAAD4` |
+| Life | `#4B613F` / `#627D52` | `#B6CCA2` / `#8FA978` |
+| Notes | `#9A471F` / `#B8592A` | `#F0B48A` / `#DC9463` |
 
-Tokens are declared in `app/globals.css` and exposed through
-`tailwind.config.ts`. All pairs clear WCAG AA (4.5:1):
+Dates and reading times use tabular numbers and muted ink. Decorative
+separators are hidden from assistive technology.
 
-| Category | Light text / background | Ratio | Dark text / background | Ratio |
-|---|---|---|---|---|
-| Notes | `#9A471F` on `#FFF1E8` | 5.77:1 | `#F0B48A` on `#3A2418` | 8.03:1 |
-| Engineering | `#365D7C` on `#EDF3F8` | 6.23:1 | `#A9C9E8` on `#1B2A38` | 8.51:1 |
-| Life | `#526544` on `#EFF3EA` | 5.65:1 | `#BACFA7` on `#222C1C` | 8.70:1 |
-| Unknown (fallback) | `#44484F` on `#F1F1F2` | 8.14:1 | `#C9CDD4` on `#23262C` | 9.51:1 |
+### Topic tags and filters
 
-A category outside the known set falls back to the neutral pair rather than
-guessing a colour. (`normalizeCategory` in `lib/categories.ts` already coerces
-unknown frontmatter values, so this is a second line of defence.)
-
-### Topic tags
-
-`components/tag-list.tsx`, used wherever tags already appear — the Writing cards
-and the end of the article, below the body. Do **not** add tags to surfaces
-that currently omit them; the home cards deliberately have none.
-
-Tags stay visually secondary to categories: no individual colours, no icons, no
-shadows, no hover effect and no pointer cursor of their own. Size, padding,
-radius and order are shared by every surface.
-
-| | Light | Ratio | Dark | Ratio |
-|---|---|---|---|---|
-| Text | `#4B5059` | 7.37:1 | `#B6BBC4` | 8.08:1 |
-| Background | `#F4F4F5` | | `#212429` | |
-| Border | `1px solid #DDDEE2` | | `1px solid #32363E` | |
-
-Weight 500 in both themes.
-
-> On the Writing cards the whole card is a link, so a tag inside it shows the
-> card's pointer. That is the card's behaviour, not the tag's — on the article
-> page, where tags sit outside any link, the cursor stays default.
-
-### Category filters
-
-The controls on the Writing page are **not** badges and keep their own styling:
-an outlined pill that fills with the brand colour when active. Do not restyle
-them to match the badges, and do not change their interaction — "All" clears the
-filter, and so does clicking the active category.
+Writing and article topics use the existing restrained 12px, weight-500
+tags on the card surface, with a subtle outline and secondary ink. The home
+list omits topic tags. Filters are separate outlined buttons with a warm
+accent tint and `aria-pressed` for the selection. Clicking All or toggling the
+active category restores the full list.
 
 ---
 
 ## F. Projects
+
+Use two columns from 640px and one below that. Cards have a warm surface, a
+1px border, a 10px radius and 16px padding. The 48px icon tile sits above
+the title, with the external arrow in the opposite corner. The stretched link
+keeps one keyboard stop and the card shows the whole-surface focus outline.
 
 Project icons must say what the product actually is. They are composed from the
 existing Lucide set in `components/project-icons.tsx`, pairing a subject glyph
@@ -281,9 +273,7 @@ with a smaller accent badge, because one glyph alone does not carry the meaning.
 
 Keep those concepts. Do not substitute a generic software, code, layers,
 sparkles or otherwise decorative icon, and do not give two projects the same
-icon. Icons are sized in percentages and coloured from theme tokens, so one
-definition serves the 64px and 80px tiles and follows light and dark mode
-without a second asset. No emoji, no 3D, no project logos unless supplied and
+icon. Icons use the theme tokens so the same glyphs follow both themes. No emoji, no 3D, no project logos unless supplied and
 approved.
 
 ---
@@ -359,34 +349,19 @@ redirect truth is how chains and loops start.
 
 ## H. Books
 
-`/books/` is a personal library, documented in full in
-[docs/books.md](books.md). The approved design is "Concept D — The Personal
-Library": spines on light natural oak floating shelves, in one continuous
-collection with a thin oak divider at the start of each category.
+The personal library shares the editorial page heading, background and
+Shelf/List control. The original wall-mounted shelf, metal rails, category
+labels, covers, contact shadows, and book extraction motion are specific to
+the library. Its layout, data, and interactions live in `lib/bookshelf.ts`,
+`components/books/`, and `app/books/books.css`.
 
-It is the **one deliberate exception** to "no glossy or 3D effects" (§A). The
-oak planks, contact shadows, leaning books and the extraction turn are the
-design, and they stay on this page. Do not reuse them elsewhere.
+| Component | Standard |
+|---|---|
+| Shelf measure | Up to 696px, with container-width shelf layouts |
+| Spine typography | Inter with the production EB Garamond and Oswald styles for specific spines |
+| Dialog | Up to 800px, with a 220px cover at desktop sizes and a 150px cover below 700px |
+| Book routes | Each book keeps its standalone path, and opening it from the shelf updates that path |
+| Imagery | Keep the exact edition’s cover image and original spine colors in either theme. See `docs/book-provenance.md`. |
 
-| Thing | Value | Where |
-|---|---|---|
-| Page header | the shared `PageHeader`: "Books" / "A personal library." | `app/books/page.tsx` |
-| Scale | 1 mm = 1 px; 0.86 below 640px, 0.74 below 420px | `lib/bookshelf.ts` |
-| Plank | 24px (21px when scaled), oak gradient + SVG grain | `app/books/books.css` |
-| Oak, light | `#f7eedf` highlight, `#e4d2b5` → `#cfba98` face | same |
-| Oak, dark | `#93836b` highlight, `#6e604c` → `#584c3b` face | same |
-| Divider | 2px oak plate as tall as the first book, 5px `--brand-bright` dot on top, 20px gap before it; label beside it 12.5px / 600 (11.5px scaled), `#2f2a24` / dark `#ece4d6`, bottom to top, up to two lines | same |
-| Continuation divider | identical to the divider, at 80% of the book height | same |
-| Spine type | Inter, EB Garamond, Oswald (the last two only on `/books`) | `app/books/layout.tsx` |
-| Leaning book | 3–5°, last book of a shelf with room, otherwise a bookend | `lib/bookshelf.ts` |
-| Dialog | 800px max, cover 220px (150px below 700px), 14px radius | `app/books/books.css` |
-
-Rules:
-
-- Spines and covers keep their own colours in both themes: never filter,
-  recolour or invert them for dark mode. Only the oak, labels and shadows
-  change with the theme.
-- No filters, search, statistics, badges or cards on the shelf.
-- Covers are publisher artwork for the edition on the shelf; spines are
-  photographs where available, otherwise reconstructed in CSS. Every image is
-  recorded in `docs/book-provenance.md`.
+Use the library design for the shelf and its book entries. Other pages use
+the flat editorial components described above.

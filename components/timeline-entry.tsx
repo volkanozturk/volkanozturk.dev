@@ -10,7 +10,7 @@ export function TimelineEntry({ entry, isLast }: TimelineEntryProps) {
   const { year, title, description, isCurrent } = entry
 
   return (
-    <article className="relative flex flex-col gap-1 px-3 py-4 sm:flex-row sm:gap-6">
+    <article className="journey-entry relative flex flex-col gap-1 px-3 sm:flex-row sm:gap-6">
       {/*
         Year column. On sm+ the rail sits on the column's right edge and spans the
         full row height, so consecutive rows form one unbroken line; the year text
@@ -29,14 +29,14 @@ export function TimelineEntry({ entry, isLast }: TimelineEntryProps) {
             {/* Mobile: a dot inline with the year slot. */}
             <span className="flex items-center gap-2 sm:hidden">
               <span className="relative flex h-2.5 w-2.5">
-                <span className="animate-status-pulse absolute inline-flex h-full w-full rounded-full bg-brand-bright" />
+                <span className="absolute inline-flex h-full w-full rounded-full bg-brand-bright" />
                 <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-brand-bright" />
               </span>
             </span>
             {/* sm+: centred on the rail so the line runs into it. */}
             <span className="absolute right-0 top-1 hidden translate-x-1/2 sm:block">
               <span className="relative flex h-2.5 w-2.5">
-                <span className="animate-status-pulse absolute inline-flex h-full w-full rounded-full bg-brand-bright" />
+                <span className="absolute inline-flex h-full w-full rounded-full bg-brand-bright" />
                 <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-brand-bright" />
               </span>
             </span>
@@ -57,7 +57,7 @@ export function TimelineEntry({ entry, isLast }: TimelineEntryProps) {
         >
           {title}
         </h3>
-        <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+        <p className="journey-description">
           {description}
         </p>
       </div>

@@ -20,7 +20,7 @@ const config: Config = {
         xs: '400px',
       },
       fontFamily: {
-        sans: ['var(--font-geist-sans)', 'system-ui', 'sans-serif'],
+        sans: ['var(--font-sans)'],
         /*
          * No web font for code: the platform's own monospace face, so code
          * blocks cost no download. (An undefined font variable used to lead
@@ -39,52 +39,29 @@ const config: Config = {
         ],
       },
       colors: {
-        border: 'hsl(var(--border))',
-        input: 'hsl(var(--input))',
-        ring: 'hsl(var(--ring))',
-        background: 'hsl(var(--background))',
-        foreground: 'hsl(var(--foreground))',
+        border: 'rgb(from var(--border) r g b / <alpha-value>)',
+        input: 'rgb(from var(--input) r g b / <alpha-value>)',
+        ring: 'rgb(from var(--ring) r g b / <alpha-value>)',
+        background: 'rgb(from var(--background) r g b / <alpha-value>)',
+        foreground: 'rgb(from var(--foreground) r g b / <alpha-value>)',
         primary: {
-          DEFAULT: 'hsl(var(--primary))',
-          foreground: 'hsl(var(--primary-foreground))',
+          DEFAULT: 'rgb(from var(--primary) r g b / <alpha-value>)',
+          foreground: 'rgb(from var(--primary-foreground) r g b / <alpha-value>)',
         },
         secondary: {
-          DEFAULT: 'hsl(var(--secondary))',
-          foreground: 'hsl(var(--secondary-foreground))',
+          DEFAULT: 'rgb(from var(--secondary) r g b / <alpha-value>)',
+          foreground: 'rgb(from var(--secondary-foreground) r g b / <alpha-value>)',
         },
         muted: {
-          DEFAULT: 'hsl(var(--muted))',
-          foreground: 'hsl(var(--muted-foreground))',
+          DEFAULT: 'rgb(from var(--muted) r g b / <alpha-value>)',
+          foreground: 'rgb(from var(--muted-foreground) r g b / <alpha-value>)',
         },
         accent: {
-          DEFAULT: 'hsl(var(--accent))',
-          foreground: 'hsl(var(--accent-foreground))',
+          DEFAULT: 'rgb(from var(--accent) r g b / <alpha-value>)',
+          foreground: 'rgb(from var(--accent-foreground) r g b / <alpha-value>)',
         },
-        card: 'hsl(var(--card))',
-        sidebar: 'hsl(var(--sidebar))',
-        /*
-         * Muted semantic accents for the three categories, plus a neutral
-         * fallback. Plain `var()` rather than `hsl(var())`: these tokens are
-         * literal hex (see globals.css).
-         */
-        category: {
-          notes: {
-            DEFAULT: 'var(--category-notes)',
-            foreground: 'var(--category-notes-foreground)',
-          },
-          engineering: {
-            DEFAULT: 'var(--category-engineering)',
-            foreground: 'var(--category-engineering-foreground)',
-          },
-          life: {
-            DEFAULT: 'var(--category-life)',
-            foreground: 'var(--category-life-foreground)',
-          },
-          neutral: {
-            DEFAULT: 'var(--category-neutral)',
-            foreground: 'var(--category-neutral-foreground)',
-          },
-        },
+        card: 'rgb(from var(--card) r g b / <alpha-value>)',
+        sidebar: 'rgb(from var(--sidebar) r g b / <alpha-value>)',
         // Topic tags: deliberately neutral, so they stay behind the categories.
         tag: {
           DEFAULT: 'var(--tag)',
@@ -93,9 +70,9 @@ const config: Config = {
         },
         // The one accent colour: links, focus rings, active nav and filters.
         brand: {
-          DEFAULT: 'hsl(var(--brand))',
+          DEFAULT: 'rgb(from var(--brand) r g b / <alpha-value>)',
           // Decorative only (the small dots) — never used for text.
-          bright: 'hsl(var(--brand-bright))',
+          bright: 'rgb(from var(--brand-bright) r g b / <alpha-value>)',
         },
       },
       borderRadius: {
@@ -107,16 +84,16 @@ const config: Config = {
         DEFAULT: {
           css: {
             maxWidth: 'none',
-            color: 'hsl(var(--foreground))',
+            color: 'var(--foreground)',
             a: {
-              color: 'hsl(var(--brand))',
+              color: 'var(--brand)',
               textUnderlineOffset: '4px',
               '&:hover': {
-                color: 'hsl(var(--brand))',
+                color: 'var(--brand)',
               },
             },
             'h1, h2, h3, h4': {
-              color: 'hsl(var(--foreground))',
+              color: 'var(--foreground)',
             },
             /*
              * Inline code is a monospace face beside Inter, which reads larger
@@ -124,8 +101,8 @@ const config: Config = {
              * smaller and at normal weight to sit level with the sentence.
              */
             code: {
-              color: 'hsl(var(--foreground))',
-              backgroundColor: 'hsl(var(--muted))',
+              color: 'var(--foreground)',
+              backgroundColor: 'var(--muted)',
               borderRadius: '4px',
               padding: '2px 5px',
               fontSize: '0.84em',
@@ -134,8 +111,8 @@ const config: Config = {
             'code::before': { content: '""' },
             'code::after': { content: '""' },
             pre: {
-              color: 'hsl(var(--foreground))',
-              backgroundColor: 'hsl(var(--muted))',
+              color: 'var(--foreground)',
+              backgroundColor: 'var(--muted)',
             },
             // Code inside a block must not inherit the inline-code chrome.
             'pre code': {

@@ -24,7 +24,7 @@ export function WritingList({ posts }: WritingListProps) {
   )
 
   return (
-    <div className="space-y-8">
+    <div className="archive-stack">
       <CategoryFilterBar active={active} onChange={setActive} />
 
       {visible.length === 0 ? (

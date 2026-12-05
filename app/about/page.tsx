@@ -22,12 +22,12 @@ const linkClass =
 
 export default function AboutPage() {
   return (
-    <div className="animate-enter">
-      <h1 className="text-[32px] font-bold leading-[1.12] tracking-[-0.035em] text-foreground sm:text-[40px]">
+    <div className="about-page">
+      <h1 className="intro-title">
         Hi, I&rsquo;m Volkan.
       </h1>
 
-      <div className="mt-6 max-w-[65ch] space-y-5 text-base leading-relaxed text-muted-foreground">
+      <div className="about-copy">
         <p>
           I&rsquo;m a software engineer based in the Netherlands, with more than ten years
           of experience working with Java and backend systems. I enjoy understanding how

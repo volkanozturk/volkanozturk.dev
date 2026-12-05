@@ -1,6 +1,17 @@
-/** Quiet section label — plain sentence case, no rule, no wide tracking. */
-export function SectionHeading({ children }: { children: React.ReactNode }) {
+import Link from 'next/link'
+import { ArrowRight } from 'lucide-react'
+
+export function SectionHeading({ id, children, archive }: {
+  id: string
+  children: React.ReactNode
+  archive?: { label: string; href: string }
+}) {
   return (
-    <h2 className="text-sm font-semibold tracking-tight text-foreground">{children}</h2>
+    <div className="section-header">
+      <h2 id={id} className="section-label">{children}</h2>
+      {archive && <Link href={archive.href} className="archive-link">
+        {archive.label}<ArrowRight aria-hidden strokeWidth={1.85} />
+      </Link>}
+    </div>
   )
 }

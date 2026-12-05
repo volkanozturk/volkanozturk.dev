@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 
 export default function BooksPage() {
   return (
-    <div className="bk-library space-y-12">
+    <div className="bk-library page-stack">
       <PageHeader title={TITLE} description={DESCRIPTION} />
       <Bookshelf />
     </div>

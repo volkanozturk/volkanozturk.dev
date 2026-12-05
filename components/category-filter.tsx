@@ -23,7 +23,7 @@ export function CategoryFilterBar({ active, onChange }: CategoryFilterProps) {
     <div
       role="group"
       aria-label="Filter by category"
-      className="flex flex-wrap justify-center gap-2"
+      className="category-filter flex flex-wrap gap-2"
     >
       {controls.map(({ key, label }) => {
         const isActive = active === key
@@ -36,12 +36,8 @@ export function CategoryFilterBar({ active, onChange }: CategoryFilterProps) {
             title={isActive && key !== 'all' ? 'Show all posts' : undefined}
             onClick={() => onChange(isActive ? 'all' : key)}
             className={cn(
-              'rounded-full border px-4 py-1.5 text-sm transition-colors',
-              // `text-background` inverts with the theme: white on a dark orange in
-              // light mode, dark on a light orange in dark mode.
-              isActive
-                ? 'border-brand bg-brand text-background'
-                : 'border-border text-muted-foreground hover:border-brand/40 hover:text-foreground'
+              'category-filter-button',
+              isActive && 'category-filter-button--active'
             )}
           >
             {label}

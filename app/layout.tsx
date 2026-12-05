@@ -4,7 +4,10 @@ import { SiteShell } from '@/components/site-shell'
 import { ThemeScript } from '@/components/theme-script'
 import { Footer } from '@/components/footer'
 import { SITE_DESCRIPTION, SITE_TITLE, SITE_URL, TWITTER_HANDLE } from '@/lib/site'
+import './design-tokens.css'
 import './globals.css'
+import './editorial.css'
+import './page-patterns.css'
 
 const inter = Inter({
   subsets: ['latin'],
@@ -53,7 +56,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         <SiteShell>
-          <main className="mx-auto w-full max-w-[760px] flex-1 px-4 pb-16 pt-10 sm:px-5 lg:px-8 lg:pt-20">
+          <main id="main-content" tabIndex={-1} className="main content-frame">
             {children}
           </main>
           <Footer />

@@ -5,34 +5,28 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { Menu, X } from 'lucide-react'
 import { LOCATION, isActivePath, navItems } from '@/lib/nav'
+import { CopyEmailButton } from '@/components/copy-email'
 import { EmailLink } from '@/components/email-link'
 import { LogoMark } from '@/components/logo-mark'
 import { SocialIcons } from '@/components/social-icons'
 import { ThemeToggle } from '@/components/theme-toggle'
 import { cn } from '@/lib/utils'
 
-function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
+function NavLinks({ inline = false, onNavigate }: { inline?: boolean; onNavigate?: () => void }) {
   const pathname = usePathname()
+  const linkClass = inline ? 'tablet-nav-link' : 'nav-link'
 
   return (
-    <ul className="space-y-1">
+    <ul className={inline ? 'tablet-nav-list' : 'nav-list'}>
       {navItems.map(({ href, label, icon: Icon }) => {
         const active = isActivePath(pathname, href)
 
         return (
           <li key={href}>
-            <Link
-              href={href}
-              onClick={onNavigate}
-              aria-current={active ? 'page' : undefined}
-              className={cn(
-                'flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors duration-150',
-                active
-                  ? 'bg-brand/[0.06] font-medium text-brand'
-                  : 'text-foreground/75 hover:bg-muted hover:text-foreground'
-              )}
+            <Link href={href} onClick={onNavigate} aria-current={active ? 'page' : undefined}
+              className={cn(linkClass, active && `${linkClass}--active`)}
             >
-              <Icon className="h-[18px] w-[18px] shrink-0" strokeWidth={1.75} aria-hidden />
+              {!inline && <Icon className="nav-icon" strokeWidth={1.75} aria-hidden />}
               {label}
             </Link>
           </li>
@@ -42,34 +36,21 @@ function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
   )
 }
 
-function Identity() {
+function Brand() {
   return (
-    <div>
-      <Link
-        href="/"
-        className="flex items-center gap-2 text-[15px] font-medium tracking-tight text-foreground"
-      >
-        <LogoMark className="h-6 w-6 shrink-0" />
-        volkan öztürk
-      </Link>
-      <p className="mt-1.5 text-[13px] text-muted-foreground">Senior Java Developer</p>
-      <p className="text-[12.5px] text-muted-foreground">volkanozturk.dev</p>
-    </div>
+    <Link href="/" className="brand-link">
+      <LogoMark className="logo-mark" />
+      <span>volkan öztürk</span>
+    </Link>
   )
 }
 
-/**
- * The site shell: a fixed sidebar from 1024px up, and a compact header with a
- * disclosure menu below that. Both render the same navigation and the same
- * social links, so there is only one definition of either.
- */
 export function SiteShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname()
   const [open, setOpen] = useState(false)
   const toggleRef = useRef<HTMLButtonElement>(null)
   const panelRef = useRef<HTMLDivElement>(null)
 
-  // Escape closes the menu and returns focus to the control that opened it.
   useEffect(() => {
     if (!open) return
     const onKey = (event: KeyboardEvent) => {
@@ -78,97 +59,72 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
         toggleRef.current?.focus()
       }
     }
+    const tablet = window.matchMedia('(min-width: 768px)')
+    const onLayoutChange = () => { if (tablet.matches) setOpen(false) }
     document.addEventListener('keydown', onKey)
-    return () => document.removeEventListener('keydown', onKey)
+    tablet.addEventListener('change', onLayoutChange)
+    return () => {
+      document.removeEventListener('keydown', onKey)
+      tablet.removeEventListener('change', onLayoutChange)
+    }
   }, [open])
 
-  // Move focus into the panel when it opens, so the keyboard lands somewhere useful.
   useEffect(() => {
     if (open) panelRef.current?.querySelector('a')?.focus()
   }, [open])
 
-  // A navigation always leaves the menu closed.
-  // eslint-disable-next-line react-hooks/set-state-in-effect -- intentional reset on route change; a no-op when the menu is already closed.
+  // Also close the disclosure on browser history navigation.
+  // eslint-disable-next-line react-hooks/set-state-in-effect -- intentional reset on route change.
   useEffect(() => setOpen(false), [pathname])
 
   return (
     <>
-      {/*
-        Without JavaScript the toggle cannot work, so the panel is revealed
-        instead and the button removed — the same links, always reachable.
-      */}
       <noscript>
-        <style>{`.js-menu-toggle{display:none!important}.js-menu-panel{display:block!important}`}</style>
+        <style>{'.menu-toggle,.theme-toggle,.copy-btn{display:none!important}@media(max-width:767px){.mobile-menu-panel[hidden]{display:block!important}}'}</style>
       </noscript>
-
-      {/* Desktop sidebar. Scrolls internally so a short screen never overlaps. */}
-      <aside className="fixed inset-y-0 left-0 z-40 hidden w-60 flex-col overflow-y-auto border-r border-border bg-sidebar px-5 py-7 lg:flex">
-        <Identity />
-
-        <nav aria-label="Main" className="mt-8">
-          <NavLinks />
-        </nav>
-
-        <div className="mt-auto pt-8">
-          <p className="text-xs text-muted-foreground">{LOCATION}</p>
-          <EmailLink className="mt-2" />
-          <div className="-ml-2 mt-2 flex items-center justify-between gap-2">
-            <SocialIcons />
-            <ThemeToggle />
+      <a href="#main-content" className="skip-link">Skip to content</a>
+      <div className="site-shell">
+        <aside className="sidebar" aria-label="Site sidebar">
+          <div className="identity">
+            <Brand />
+            <p className="identity-role">Senior Java Developer</p>
+            <p className="identity-domain">volkanozturk.dev</p>
           </div>
+          <nav className="sidebar-nav" aria-label="Main"><NavLinks /></nav>
+          <div className="sidebar-footer">
+            <p className="sidebar-location">{LOCATION}</p>
+            <div className="email-row"><EmailLink /><CopyEmailButton compact /></div>
+            <div className="sidebar-utilities"><SocialIcons /><ThemeToggle /></div>
+          </div>
+        </aside>
+
+        <div className="site-content">
+          <header className="top-header">
+            <div className="top-header-bar">
+              <Brand />
+              <nav className="tablet-nav" aria-label="Main"><NavLinks inline /></nav>
+              <div className="top-header-actions">
+                <ThemeToggle />
+                <button ref={toggleRef} type="button" className="menu-toggle"
+                  aria-expanded={open} aria-controls="site-menu"
+                  aria-label={open ? 'Close menu' : 'Open menu'}
+                  onClick={() => setOpen(value => !value)}
+                >
+                  {open ? <X strokeWidth={1.75} aria-hidden /> : <Menu strokeWidth={1.75} aria-hidden />}
+                </button>
+              </div>
+            </div>
+            <div id="site-menu" ref={panelRef} className="mobile-menu-panel" hidden={!open}>
+              <nav aria-label="Main"><NavLinks onNavigate={() => setOpen(false)} /></nav>
+              <div className="mobile-menu-meta">
+                <p className="sidebar-location">{LOCATION}</p>
+                <div className="email-row"><EmailLink /></div>
+                <SocialIcons className="mobile-social-list" />
+              </div>
+            </div>
+          </header>
+          {children}
         </div>
-      </aside>
-
-      <div className="flex min-h-screen flex-col lg:pl-60">
-        {/* Mobile / tablet header */}
-        <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur-md lg:hidden">
-          <div className="flex items-center justify-between gap-3 px-4 py-3 sm:px-5">
-            <Link
-              href="/"
-              className="flex items-center gap-2 text-[14px] font-medium tracking-tight text-foreground"
-            >
-              <LogoMark className="h-[22px] w-[22px] shrink-0" />
-              volkan öztürk
-            </Link>
-
-            <div className="flex items-center gap-1">
-              <ThemeToggle />
-
-              <button
-                ref={toggleRef}
-                type="button"
-                className="js-menu-toggle inline-flex h-10 w-10 items-center justify-center rounded-lg border border-border text-foreground transition-colors duration-150 hover:border-brand/40 hover:text-brand"
-                aria-expanded={open}
-                aria-controls="site-menu"
-                aria-label={open ? 'Close menu' : 'Open menu'}
-                onClick={() => setOpen((value) => !value)}
-              >
-                {open ? (
-                  <X className="h-5 w-5" aria-hidden />
-                ) : (
-                  <Menu className="h-5 w-5" aria-hidden />
-                )}
-              </button>
-            </div>
-          </div>
-
-          <div
-            id="site-menu"
-            ref={panelRef}
-            className={cn('js-menu-panel border-t border-border px-4 py-4 sm:px-5', !open && 'hidden')}
-          >
-            <nav aria-label="Main">
-              <NavLinks onNavigate={() => setOpen(false)} />
-            </nav>
-            <div className="mt-4 border-t border-border pt-4">
-              <p className="text-xs text-muted-foreground">{LOCATION}</p>
-              <EmailLink className="mt-2" />
-              <SocialIcons className="-ml-2 mt-2" />
-            </div>
-          </div>
-        </header>
-
-        {children}
       </div>
     </>
   )

@@ -11,12 +11,9 @@ export function EmailLink({ className }: { className?: string }) {
   return (
     <a
       href={`mailto:${EMAIL}`}
-      className={cn(
-        'flex w-fit max-w-full items-center gap-2 text-[13px] text-muted-foreground transition-colors duration-150 hover:text-brand',
-        className
-      )}
+      className={cn('email-link', className)}
     >
-      <Mail className="h-[15px] w-[15px] shrink-0" strokeWidth={1.75} aria-hidden />
+      <Mail className="email-icon" strokeWidth={1.75} aria-hidden />
       <span className="truncate">{EMAIL}</span>
     </a>
   )

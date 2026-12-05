@@ -16,10 +16,10 @@ export const metadata: Metadata = {
 
 export default function JourneyPage() {
   return (
-    <div className="space-y-12">
+    <div className="page-stack">
       <PageHeader title={TITLE} description={DESCRIPTION} />
 
-      <div className="-mx-3">
+      <div className="journey-list">
         {journeyTimeline.map((entry, i) => (
           <TimelineEntry
             key={entry.year + entry.title}
@@ -29,7 +29,7 @@ export default function JourneyPage() {
         ))}
       </div>
 
-      <div className="flex flex-wrap gap-2 border-t border-border/40 pt-8">
+      <div className="flex flex-wrap gap-2 border-t border-border pt-5">
         {STACK.map((item) => (
           <span
             key={item}

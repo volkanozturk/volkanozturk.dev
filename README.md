@@ -146,6 +146,18 @@ A paragraph containing only a figure marker is replaced by a diagram component:
 Figures are registered in `components/post-figures.tsx`. They are real inline
 SVG, so they follow the theme and their labels are translated.
 
+## Dependency overrides
+
+`package.json` carries one npm override, scoped to a single parent:
+
+- `@tailwindcss/typography` → `postcss-selector-parser@6.1.6`. Typography
+  0.5.20 (the latest release) pins `postcss-selector-parser` to exactly
+  `6.0.10`, which is affected by
+  [GHSA-rj75-hqrm-r3gf](https://github.com/advisories/GHSA-rj75-hqrm-r3gf)
+  (quadratic selector parsing, fixed in 6.1.5). 6.1.6 is the same major line
+  that Tailwind itself already uses, and the generated CSS is byte-identical.
+  Remove the override once a typography release depends on a patched version.
+
 ## Cloudflare Pages Deployment
 
 Production is the existing **Direct Upload** Pages project **`volkanozturk-dev`**

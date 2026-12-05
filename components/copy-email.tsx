@@ -15,7 +15,7 @@ import { EMAIL } from '@/lib/nav'
  * above it. The slot sits at the end of the text, where the reserved space reads
  * as ordinary trailing whitespace.
  */
-export function CopyEmailButton() {
+export function CopyEmailButton({ compact = false }: { compact?: boolean }) {
   const [copied, setCopied] = useState(false)
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
 
@@ -40,7 +40,8 @@ export function CopyEmailButton() {
         onClick={copy}
         aria-label="Copy email address"
         title="Copy email address"
-        className="inline-flex h-7 w-7 items-center justify-center rounded-md text-muted-foreground transition-colors duration-150 hover:bg-muted hover:text-brand"
+        data-copied={copied}
+        className={compact ? 'copy-btn' : 'inline-flex h-7 w-7 items-center justify-center rounded-md text-muted-foreground transition-colors duration-150 hover:bg-muted hover:text-brand'}
       >
         {copied ? (
           <Check className="h-[15px] w-[15px] text-brand" strokeWidth={2} aria-hidden />
@@ -51,7 +52,7 @@ export function CopyEmailButton() {
 
       <span
         role="status"
-        className="ml-1 w-[42px] shrink-0 whitespace-nowrap text-[11px] font-medium text-brand"
+        className={compact ? 'sr-only' : 'ml-1 w-[42px] shrink-0 whitespace-nowrap text-[11px] font-medium text-brand'}
       >
         {copied ? 'Copied' : ''}
       </span>

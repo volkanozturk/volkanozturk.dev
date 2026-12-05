@@ -216,6 +216,8 @@ function block(tokens: Token[], keyPrefix = 'b'): ReactNode {
         return (
           <pre
             key={key}
+            tabIndex={wraps ? undefined : 0}
+            aria-label={lang && lang !== 'text' ? `${lang} code block` : 'Code block'}
             className={cn(
               'article-wide overflow-x-auto rounded-lg border border-border bg-muted/60 p-4 text-sm leading-relaxed',
               wraps && 'code-wrap'

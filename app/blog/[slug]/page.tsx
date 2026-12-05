@@ -5,10 +5,10 @@ import { ArrowLeft } from 'lucide-react'
 import Image from 'next/image'
 import { getPostBySlug, getAllPostSlugs } from '@/lib/posts'
 import { Markdown } from '@/components/markdown'
-import { CategoryBadge } from '@/components/category-badge'
+import { ArticleMetadata } from '@/components/article-metadata'
 import { TagList } from '@/components/tag-list'
 import { isImageThumbnail } from '@/components/post-thumbnails'
-import { cn, formatDate, readingTime } from '@/lib/utils'
+import { cn, readingTime } from '@/lib/utils'
 
 /**
  * `output: 'export'` rejects a dynamic route with zero params, so if every post
@@ -98,7 +98,7 @@ export default async function BlogPostPage({
   const hasCover = Boolean(cover && isImageThumbnail(cover))
 
   return (
-    <article className="space-y-10">
+    <article className="longform space-y-8">
       <div className="article-measure">
         <Link
           href="/blog"
@@ -119,28 +119,11 @@ export default async function BlogPostPage({
       */}
       <div className={cn('space-y-10', hasCover && 'space-y-[30px]')}>
         <header className="article-measure space-y-4">
-          <h1 className="text-3xl font-bold tracking-[-0.03em] text-foreground sm:text-4xl">
+          <h1 className="intro-title">
             {title}
           </h1>
 
-          <div className="flex flex-wrap items-center gap-x-2 gap-y-2 text-sm text-muted-foreground">
-            {/* An undated draft simply omits the date and its separator. */}
-            {publishedDate && (
-              <>
-                <time dateTime={publishedDate} className="tabular-nums">
-                  {formatDate(publishedDate, 'd MMM yyyy')}
-                </time>
-                <span aria-hidden className="text-muted-foreground/50">
-                  ·
-                </span>
-              </>
-            )}
-            <CategoryBadge category={category} />
-            <span aria-hidden className="text-muted-foreground/50">
-              ·
-            </span>
-            <span>{readingTime(body, excerpt)} min read</span>
-          </div>
+          <ArticleMetadata category={category} date={publishedDate} minutes={readingTime(body, excerpt)} />
         </header>
 
         {hasCover && cover && <PostCover src={cover} title={title} />}

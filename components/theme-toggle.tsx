@@ -47,17 +47,14 @@ export function ThemeToggle({ className }: { className?: string }) {
             ? 'Switch to light theme'
             : 'Switch to dark theme'
       }
-      className={cn(
-        'inline-flex h-10 w-10 items-center justify-center rounded-lg text-foreground/70 transition-colors duration-150 hover:bg-muted hover:text-foreground',
-        className
-      )}
+      className={cn('theme-toggle', className)}
     >
       {/*
         Both icons are in the markup and CSS picks one, so the button renders
         correctly on the server and never mismatches during hydration.
       */}
-      <Moon className="h-[18px] w-[18px] dark:hidden" strokeWidth={1.75} aria-hidden />
-      <Sun className="hidden h-[18px] w-[18px] dark:block" strokeWidth={1.75} aria-hidden />
+      <Moon className="icon-moon" strokeWidth={1.75} aria-hidden />
+      <Sun className="icon-sun" strokeWidth={1.75} aria-hidden />
     </button>
   )
 }

@@ -7,7 +7,7 @@ const icons = { GitHub: Github, 'X (Twitter)': Twitter, LinkedIn: Linkedin } as 
 /** The site's three social destinations — unchanged URLs, shown as plain icons. */
 export function SocialIcons({ className }: { className?: string }) {
   return (
-    <ul className={cn('flex items-center gap-1', className)}>
+    <ul className={cn('social-list', className)}>
       {socialLinks.map(({ href, label }) => {
         const Icon = icons[label]
         return (
@@ -18,9 +18,9 @@ export function SocialIcons({ className }: { className?: string }) {
               rel="noopener noreferrer"
               aria-label={label}
               title={label}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-md text-foreground/70 transition-colors duration-150 hover:text-brand"
+              className="social-link"
             >
-              <Icon className="h-[18px] w-[18px]" />
+              <Icon strokeWidth={1.75} aria-hidden />
             </a>
           </li>
         )

@@ -19,12 +19,12 @@ export function LegalPage({
   children: ReactNode
 }) {
   return (
-    <article className="animate-enter">
-      <h1 className="text-[32px] font-bold leading-[1.12] tracking-[-0.035em] text-foreground sm:text-[40px]">
+    <article className="legal-page">
+      <h1 className="intro-title">
         {title}
       </h1>
       {updated && <p className="mt-3 text-[12.5px] text-muted-foreground">Last updated {updated}</p>}
-      <div className="mt-6 max-w-[65ch] space-y-5 text-base leading-relaxed text-muted-foreground">
+      <div className="about-copy space-y-5">
         {children}
       </div>
     </article>
@@ -34,7 +34,7 @@ export function LegalPage({
 export function LegalSection({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="space-y-3 pt-3">
-      <h2 className="text-[21px] font-semibold leading-snug tracking-[-0.02em] text-foreground">
+      <h2 className="section-label">
         {title}
       </h2>
       {children}

@@ -21,7 +21,7 @@ export default function BlogPage() {
   const posts: WritingPost[] = getAllPosts().map(toWritingPost)
 
   return (
-    <div className="space-y-12">
+    <div className="page-stack">
       <PageHeader title={TITLE} description={DESCRIPTION} />
 
       {/*

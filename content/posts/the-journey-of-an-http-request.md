@@ -3,13 +3,15 @@ title: "The Journey of an HTTP Request: From Browser to Database"
 slug: the-journey-of-an-http-request
 category: engineering
 excerpt: "Follow one request through networking, Kubernetes, Java concurrency, connection pools and MySQL, and see where a production system actually waits."
-publishedDate: 2026-12-05T12:00:00.000Z
+publishedDate: 2026-12-05T12:55:00.000Z
 tags:
   - Java
   - Spring Boot
   - Kubernetes
   - MySQL
   - System Design
+thumbnail: /images/covers/the-journey-of-an-http-request.webp
+cover: /images/covers/the-journey-of-an-http-request-cover.webp
 draft: false
 ---
 

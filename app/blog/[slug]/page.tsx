@@ -33,12 +33,12 @@ const COVER_HEIGHT = 720
  * or stretching it. The explicit width/height give the browser that ratio up
  * front, so nothing shifts while it loads.
  */
-function PostCover({ src, title }: { src: string; title: string }) {
+function PostCover({ src, alt }: { src: string; alt: string }) {
   return (
     <div className="mx-auto w-full overflow-hidden rounded-[10px] border border-border max-w-[640px]">
       <Image
         src={src}
-        alt={`Cover illustration for ${title}`}
+        alt={alt}
         width={COVER_WIDTH}
         height={COVER_HEIGHT}
         className="h-auto w-full"
@@ -90,7 +90,7 @@ export default async function BlogPostPage({
   const post = getPostBySlug(slug)
   if (!post) notFound()
 
-  const { title, excerpt, publishedDate, tags, category, body, cover } = post
+  const { title, excerpt, publishedDate, tags, category, body, cover, coverAlt } = post
 
   // Only a dedicated cover opens the article; the square thumbnail is for the
   // listings. Without a cover there is no image and no gap where one would be:
@@ -126,7 +126,9 @@ export default async function BlogPostPage({
           <ArticleMetadata category={category} date={publishedDate} minutes={readingTime(body, excerpt)} />
         </header>
 
-        {hasCover && cover && <PostCover src={cover} title={title} />}
+        {hasCover && cover && (
+          <PostCover src={cover} alt={coverAlt ?? `Cover illustration for ${title}`} />
+        )}
 
         <div className="article-body prose prose-neutral max-w-none text-foreground dark:prose-invert">
           <Markdown>{body}</Markdown>

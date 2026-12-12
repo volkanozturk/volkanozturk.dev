@@ -49,6 +49,8 @@ export interface Post {
    * without a cover opens straight into its text.
    */
   cover?: string
+  /** Optional description of the article cover for assistive technology. */
+  coverAlt?: string
   /** Markdown body, frontmatter stripped. */
   body: string
 }
@@ -98,6 +100,7 @@ function parseFile(file: string): Post {
       summary: typeof data.summary === 'string' ? data.summary : undefined,
       thumbnail: typeof data.thumbnail === 'string' ? data.thumbnail : undefined,
       cover: typeof data.cover === 'string' ? data.cover : undefined,
+      coverAlt: typeof data.coverAlt === 'string' ? data.coverAlt.trim() || undefined : undefined,
       body,
     }
   }
@@ -139,6 +142,10 @@ function parseFile(file: string): Post {
     fail(file, 'cover must be a path under /public')
   }
 
+  if (data.coverAlt !== undefined && typeof data.coverAlt !== 'string') {
+    fail(file, 'coverAlt must be a string')
+  }
+
   return {
     slug,
     title: String(data.title),
@@ -150,6 +157,7 @@ function parseFile(file: string): Post {
     summary: typeof data.summary === 'string' ? data.summary : undefined,
     thumbnail: typeof data.thumbnail === 'string' ? data.thumbnail : undefined,
     cover: typeof data.cover === 'string' ? data.cover : undefined,
+    coverAlt: typeof data.coverAlt === 'string' ? data.coverAlt.trim() || undefined : undefined,
     body,
   }
 }

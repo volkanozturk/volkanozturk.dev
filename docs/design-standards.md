@@ -210,13 +210,14 @@ Both live in `public/images/covers/`.
 
 ## D. Content fields
 
-Both fields are optional and live in a post's frontmatter
+These fields are optional and live in a post's frontmatter
 (`lib/posts.ts` parses and validates them).
 
 | Field | Drives |
 |---|---|
 | `thumbnail` | the home and Writing images |
 | `cover` | the article-detail cover |
+| `coverAlt` | a description of the article cover for assistive technology |
 
 - The article page uses `cover` only. `thumbnail` is for the listings and is
   never reused as the article image.

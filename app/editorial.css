@@ -595,6 +595,8 @@ p {
    ========================================================================== */
 
 .intro {
+  position: relative;
+  container-type: inline-size;
   padding-bottom: 12px;
 }
 
@@ -602,6 +604,30 @@ p {
   .intro {
     padding-bottom: 16px;
   }
+}
+
+/* The drawing occupies unused space. Neither variant changes the text measure. */
+.intro-art {
+  position: absolute;
+  pointer-events: none;
+  right: 0;
+  top: -14px;
+  width: min(112px, 30%);
+  height: auto;
+  opacity: .9;
+}
+.dark .intro-art { opacity: .78; }
+@container (min-width: 670px) {
+  .intro-art {
+    font-size: 16.5px;
+    width: calc(100% - 56ch - 8px);
+    right: -6px;
+    top: 44%;
+    transform: translateY(-50%);
+  }
+}
+@container (max-width: 309px) {
+  .intro-art { width: 21%; top: -5px; }
 }
 
 .intro-title {
@@ -949,10 +975,7 @@ p {
   object-fit: cover;
 }
 
-/* ==========================================================================
-   Selected Projects — Distinct Secondary 2-Column Grammar
-   Structured utility tiles visually distinct from the borderless writing list.
-   ========================================================================== */
+/* Selected projects */
 
 .projects-section {
   margin-top: 18px;
@@ -972,153 +995,6 @@ p {
   max-width: 56ch;
   font-size: 14.5px;
   line-height: 1.55;
-  color: var(--ink-secondary);
-}
-
-.projects-grid {
-  margin-top: 14px;
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 14px;
-}
-
-@media (min-width: 640px) {
-  .projects-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
-  }
-}
-
-.project-tile {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  padding: var(--space-4);
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--border-subtle);
-  background-color: var(--bg-surface);
-  transition: border-color 150ms ease, background-color 150ms ease;
-}
-
-.project-tile:hover {
-  border-color: var(--border-strong);
-  background-color: var(--bg-surface-hover);
-}
-
-.project-tile-top {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-/* Preserved dual-glyph Lucide project icon container */
-.project-icon-box {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 48px;
-  height: 48px;
-  border-radius: 9px;
-  border: 1px solid var(--border-subtle);
-  background-color: var(--bg-tile);
-  flex-shrink: 0;
-}
-
-.project-icon-subject {
-  width: 22px;
-  height: 22px;
-  transform: translate(-2px, -2px);
-  color: var(--ink-primary);
-  opacity: 0.84;
-}
-
-.project-icon-badge {
-  position: absolute;
-  right: 5px;
-  bottom: 5px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  background-color: var(--bg-tile);
-}
-
-.project-icon-badge svg {
-  width: 14px;
-  height: 14px;
-  color: var(--brand);
-}
-
-/* Stretched single-tab-stop external link (exact production accessibility model) */
-.project-external-link {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 28px;
-  height: 28px;
-  border-radius: var(--radius-sm);
-  color: var(--ink-muted);
-  transition: color 150ms ease;
-}
-
-.project-external-link::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: var(--radius-lg);
-}
-
-.project-external-link svg {
-  width: 16px;
-  height: 16px;
-  transition: transform 150ms ease-out;
-}
-
-.project-tile:hover .project-external-link,
-.project-external-link:focus-visible {
-  color: var(--brand);
-}
-
-.project-tile:hover .project-external-link svg,
-.project-external-link:focus-visible svg {
-  transform: translate(1.5px, -1.5px);
-}
-
-.project-title {
-  margin-top: var(--space-3);
-  font-size: 16.5px;
-  font-weight: 600;
-  line-height: 1.32;
-  letter-spacing: -0.012em;
-  color: var(--ink-primary);
-  transition: color 150ms ease;
-}
-
-.project-tile:hover .project-title {
-  color: var(--brand-on-tint);
-}
-
-.project-description {
-  margin-top: 6px;
-  font-size: 14px;
-  line-height: 1.56;
-  color: var(--ink-secondary);
-}
-
-.project-host {
-  margin-top: auto;
-  padding-top: var(--space-3);
-  font-family: var(--font-mono);
-  font-size: 12px;
-  color: var(--ink-muted);
-  transition: color 150ms ease;
-}
-
-.project-tile:hover .project-host {
   color: var(--ink-secondary);
 }
 
@@ -1165,8 +1041,7 @@ p {
 
   .archive-link:hover svg,
   .archive-link:focus-visible svg,
-  .project-tile:hover .project-external-link svg,
-  .project-external-link:focus-visible svg {
+  .product-title a:hover .outbound {
     transform: none !important;
     transition: none !important;
   }

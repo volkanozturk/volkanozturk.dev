@@ -1,52 +1,50 @@
-import type { ComponentType } from 'react'
-import {
-  Computer,
-  House,
-  Map as MapIcon,
-  MapPin,
-  SearchCheck,
-  Trophy,
-  UtensilsCrossed,
-  Wrench,
-  type LucideIcon,
-} from 'lucide-react'
+import { Computer } from 'lucide-react'
 
-function IconTile({ subject: Subject, badge: Badge }: { subject: LucideIcon; badge: LucideIcon }) {
+/** Product marks from HuurCheck's BrandMark and owntown's navigation. */
+export function ProductMark({ slug }: { slug: string }) {
+  if (slug === 'oldbyte') return <Computer className="product-mark" strokeWidth={1.5} aria-hidden />
+  if (slug === 'neyimizmeshur') {
+    return (
+      <svg className="product-mark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="-18 -14 100 100"><rect x="-18" y="-14" width="100" height="100" rx="20" fill="#f8f4ee"/><path fill="#d5633c" d="M29.5 70C13 67 3 55 3 36 3 25 5.5 15 10 7 14 12 18 18 20 25 16.5 38 19.5 54 29.5 70ZM34.5 70C51 67 61 55 61 36 61 25 58.5 15 54 7 50 12 46 18 44 25 47.5 38 44.5 54 34.5 70ZM32 3C37 10 41 18 41 28 41 40 36 50 32 60 28 50 23 40 23 28 23 18 27 10 32 3Z"/></svg>
+    )
+  }
+  if (slug === 'owntown') {
+    return (
+      <svg className="product-mark" viewBox="0 0 32 32" aria-hidden="true">
+        <rect x="2" y="6" width="28" height="20" rx="6" fill="#fff" />
+        <path d="M2 13v-1a6 6 0 0 1 6-6h16a6 6 0 0 1 6 6v1Z" fill="#AE1C28" />
+        <path d="M2 19v1a6 6 0 0 0 6 6h16a6 6 0 0 0 6-6v-1Z" fill="#21468B" />
+      </svg>
+    )
+  }
+  if (slug !== 'huurcheck') return null
   return (
-    <div className="project-icon-box" aria-hidden>
-      <Subject className="project-icon-subject" strokeWidth={1.75} />
-      <span className="project-icon-badge"><Badge strokeWidth={2} /></span>
-    </div>
+    <svg
+      viewBox="0 0 64 64"
+      className="product-mark"
+      aria-hidden="true"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      {/* Soft shield silhouette — fills the viewBox for presence at small sizes */}
+      <path
+        d="M14 7 H50 A7 7 0 0 1 57 14 V30 Q57 49 32 61 Q7 49 7 30 V14 A7 7 0 0 1 14 7 Z"
+        fill="#0F3D2E"
+      />
+      {/* White H monogram */}
+      <g fill="#ffffff">
+        <rect x="21.5" y="18" width="4.8" height="25" rx="1.5" />
+        <rect x="37.7" y="18" width="4.8" height="25" rx="1.5" />
+        <rect x="21.5" y="28" width="21" height="4.8" rx="1.5" />
+      </g>
+      {/* Warm-orange check over the right side of the H */}
+      <path
+        d="M34 30 L39.5 35.8 L52.5 18.5"
+        fill="none"
+        stroke="#F26B1D"
+        strokeWidth="5.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
   )
-}
-
-/** Provinces, tasted: a folded map with a fork and knife. */
-function NeyimizMeshurIcon() {
-  return <IconTile subject={MapIcon} badge={UtensilsCrossed} />
-}
-
-/** Housing, screened: a house with a magnifier that carries a check. */
-function HuurCheckIcon() {
-  return <IconTile subject={House} badge={SearchCheck} />
-}
-
-/** Places, ranked: a map pin with a trophy. */
-function OwntownIcon() {
-  return <IconTile subject={MapPin} badge={Trophy} />
-}
-
-/** Old computers, restored: a computer with a wrench. */
-function OldByteIcon() {
-  return <IconTile subject={Computer} badge={Wrench} />
-}
-
-export const projectIcons: Record<string, ComponentType> = {
-  neyimizmeshur: NeyimizMeshurIcon,
-  huurcheck: HuurCheckIcon,
-  owntown: OwntownIcon,
-  oldbyte: OldByteIcon,
-}
-
-export function resolveProjectIcon(key: string): ComponentType | null {
-  return projectIcons[key] ?? null
 }

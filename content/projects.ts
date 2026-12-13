@@ -4,10 +4,6 @@
  * The one definition behind both the `Selected projects` section on the home
  * page and the `/projects` page, so a title, description or URL is never
  * written down twice.
- *
- * `icon` names a tile in `components/project-icons.tsx`. Every project has its
- * own drawing — there is deliberately no shared fallback, so a new entry has to
- * bring a visual that explains what it is.
  */
 export interface Project {
   /** Stable key. Not a route: these projects live on their own domains. */
@@ -16,8 +12,8 @@ export interface Project {
   description: string
   /** Absolute URL. The card links out to it in a new tab. */
   url: string
-  /** Key into `projectIcons`. */
-  icon: string
+  story?: string
+  preview: { src: string; alt: string; width: number; height: number }
 }
 
 export const projects: Project[] = [
@@ -26,7 +22,12 @@ export const projects: Project[] = [
     title: 'HuurCheck',
     description: 'A rent-screening tool for renters in the Netherlands.',
     url: 'https://www.huurcheck.net/',
-    icon: 'huurcheck',
+    preview: {
+      src: '/images/projects/huurcheck.webp',
+      alt: 'HuurCheck’s rent check form with address, rent and contract fields.',
+      width: 1250,
+      height: 830,
+    },
   },
   {
     slug: 'owntown',
@@ -34,7 +35,12 @@ export const projects: Project[] = [
     description:
       'A playful map-based ranking game where people vote for their place in the Netherlands.',
     url: 'https://www.owntown.lol/',
-    icon: 'owntown',
+    preview: {
+      src: '/images/projects/owntown.webp',
+      alt: 'The owntown.lol live voting map of the Netherlands.',
+      width: 1150,
+      height: 840,
+    },
   },
   {
     slug: 'oldbyte',
@@ -42,7 +48,13 @@ export const projects: Project[] = [
     description:
       'A small vintage-computing project where I restore classic Macintosh computers and help them find new homes.',
     url: 'https://www.etsy.com/shop/OldByte',
-    icon: 'oldbyte',
+    story: '/blog/bringing-old-macs-back-to-life/',
+    preview: {
+      src: '/images/articles/bringing-old-macs-back-to-life/actual-startup.webp',
+      alt: 'A restored Macintosh displaying its startup message.',
+      width: 988,
+      height: 1280,
+    },
   },
   {
     slug: 'neyimizmeshur',
@@ -50,7 +62,12 @@ export const projects: Project[] = [
     description:
       "A Turkish travel and food guide to what each of Turkey's 81 provinces is famous for.",
     url: 'https://neyimizmeshur.com/',
-    icon: 'neyimizmeshur',
+    preview: {
+      src: '/images/projects/neyimizmeshur.webp',
+      alt: 'Neyimiz Meşhur’s city search and Turkish travel guide.',
+      width: 1250,
+      height: 830,
+    },
   },
 ]
 

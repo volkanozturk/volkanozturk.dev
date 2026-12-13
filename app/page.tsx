@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import { getAllPosts } from '@/lib/posts'
 import { PostCardList } from '@/components/post-card'
 import { ProjectCardList } from '@/components/project-card'
@@ -13,6 +14,8 @@ export default function HomePage() {
   return (
     <>
       <section className="intro" aria-labelledby="intro-heading">
+        <Image src="/images/canal-houses.webp" alt="" width={640} height={320}
+          className="intro-art" loading="eager" />
         <h1 id="intro-heading" className="intro-title">Hi, I&rsquo;m Volkan.</h1>
         <p className="intro-bio">
           I&rsquo;m a software engineer based in the Netherlands. I write about building

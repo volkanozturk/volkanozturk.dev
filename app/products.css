@@ -1,0 +1,142 @@
+.project-pair, .project-catalog { display: grid; gap: 20px; }
+.project-pair { margin-top: 14px; grid-template-columns: repeat(2,minmax(0,1fr)); }
+.product {
+  --stage: #e9ded0;
+  --night: #352f27;
+  display: grid;
+  position: relative;
+  min-width: 0;
+}
+[data-product="huurcheck"] { --stage: #d7e9e1; --night: #203931; }
+[data-product="owntown"] { --stage: #f5e5d6; --night: #413127; }
+[data-product="neyimizmeshur"] { --stage: #f6e8d5; --night: #403226; }
+.product-title a, .product-links, .product-links a, .product-dialog header {
+  display: flex;
+  align-items: center;
+}
+.product-title {
+  color: var(--ink-primary);
+  font-weight: var(--weight-semibold);
+  font-size: 18px;
+  line-height: 1.3;
+  letter-spacing: -.018em;
+}
+.product-mark { width: 25px; height: 25px; flex: none; }
+.project-catalog .product-mark { width: 33px; height: 33px; }
+.dark [data-product="huurcheck"] .product-mark { background: #e2eee8; border-radius: 7px; padding: 2px; }
+.product-title a { width: fit-content; gap: 7px; }
+.product-title .outbound, .product-links svg { width: 15px; height: 15px; color: var(--ink-muted); transition: transform .15s; }
+.product-title a:hover, .product-links a:hover { color: var(--brand); }
+.product-title a:hover .outbound { transform: translate(1px,-1px); }
+.product-copy p { margin-top: 7px; font-size: 14.5px; color: var(--ink-secondary); line-height: 1.55; }
+.product-links { gap: 4px 12px; flex-wrap: wrap; margin-top: 14px; font: 12.5px/1.5 var(--font-mono); color: var(--ink-muted); }
+.product-links a { min-height: 28px; gap: 4px; }
+.product-links .story-link { font: 500 13px var(--font-sans); color: var(--brand); }
+.product-stage {
+  display: grid;
+  width: 100%;
+  position: relative;
+  padding: 6% 6% 0;
+  align-items: start;
+  background: var(--stage);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  isolation: isolate;
+}
+.dark .product-stage { background: var(--night); }
+.product-stage img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px 6px 0 0;
+  box-shadow: 0 0 0 1px #0001, 0 6px 20px #11182720;
+}
+.project-pair .product { grid-template-rows: auto 1fr; gap: 15px; }
+.project-pair .product-stage { grid-row: 1; aspect-ratio: 2.2; }
+.project-pair .product-title a::after { content: ''; position: absolute; inset: 0; z-index: 1; }
+.project-pair .product-copy { display: flex; flex-direction: column; }
+.project-pair .product-links { margin-top: auto; padding-top: 10px; }
+.project-pair .product:focus-within { outline: 2px solid var(--brand); outline-offset: 5px; }
+.project-pair .product-title a:focus-visible { outline: none; }
+.project-catalog { gap: 0; }
+.project-catalog .product {
+  align-items: center;
+  grid-template-columns: 39% minmax(0,1fr);
+  column-gap: 5%;
+  padding: 26px 0;
+  border-top: 1px solid var(--border-subtle);
+}
+.project-catalog .product-stage {
+  aspect-ratio: 1.65;
+  cursor: zoom-in;
+  padding: 4% 5% 0;
+}
+.project-catalog .product-title { font-size: 22px; }
+@media (min-width: 640px) {
+  .project-catalog .product-copy p { min-height: 3lh; }
+}
+@media (min-width: 640px) and (max-width: 800px) {
+  .project-catalog .product-copy p { min-height: 4lh; }
+}
+.project-catalog .product-title .outbound { display: none; }
+.project-catalog .product-links span { display: flex; align-items: center; gap: 4px; min-height: 28px; color: var(--ink-body); }
+.project-catalog .product-copy { position: relative; }
+.project-catalog .product-title a::after { content: ''; position: absolute; inset: 0; }
+.story-link { position: relative; }
+.project-catalog .product-copy:has(.product-title a:hover) .product-links span { text-decoration: underline; text-underline-offset: 4px; }
+.project-catalog .product-links a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.product-stage svg {
+  position: absolute;
+  right: 9px;
+  bottom: 9px;
+  width: 30px;
+  height: 30px;
+  padding: 7px;
+  border-radius: 7px;
+  color: var(--ink-primary);
+  background: var(--bg-page);
+  box-shadow: 0 1px 5px #0002;
+}
+.product-stage:is(:hover,:focus-visible) svg { color: var(--brand); }
+/* Pair the original portrait with a close detail from the same photograph. */
+[data-product="oldbyte"] .product-stage {
+  grid-template-columns: 1fr 1fr;
+  gap: 3px;
+  padding: 0;
+}
+[data-product="oldbyte"] .product-stage img {
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+  border-radius: 0;
+}
+[data-product="oldbyte"] .product-stage::before {
+  content: '';
+  grid-column: 2;
+  grid-row: 1;
+  height: 100%;
+  background: url('/images/articles/bringing-old-macs-back-to-life/actual-startup.webp') left bottom / 175% auto no-repeat;
+}
+.product-dialog {
+  padding: 0;
+  margin: auto;
+  background: var(--bg-page);
+  color: var(--ink-primary);
+  border: none;
+  border-radius: 12px;
+  max-width: min(94vw,1100px);
+}
+.product-dialog::backdrop { background: #07090eb8; }
+.product-dialog header { justify-content: space-between; font-weight: 600; padding: 8px 10px 8px 18px; }
+.product-dialog button { display: grid; place-items: center; width: 38px; height: 38px; }
+.product-dialog button:hover { color: var(--brand); }
+.product-dialog svg { width: 19px; }
+.product-dialog img { max-height: 76dvh; width: auto; height: auto; }
+html:has(.product-dialog[open]) { overflow: hidden; }
+@media (max-width: 639px) {
+  .project-pair { grid-template-columns: 1fr; gap: 28px; }
+  .project-catalog .product { grid-template-columns: 1fr; gap: 18px; }
+  .project-catalog .product-stage { grid-row: 1; }
+  .project-catalog .product-title { font-size: 20px; }
+  .product-links { margin-top: 8px; gap: 4px 14px; overflow-wrap: anywhere; }
+}

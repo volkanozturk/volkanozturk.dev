@@ -8,6 +8,7 @@ import './design-tokens.css'
 import './globals.css'
 import './editorial.css'
 import './page-patterns.css'
+import './products.css'
 
 const inter = Inter({
   subsets: ['latin'],

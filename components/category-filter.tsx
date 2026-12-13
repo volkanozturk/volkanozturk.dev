@@ -1,49 +1,23 @@
-'use client'
-
+import Link from 'next/link'
 import { CATEGORIES, CATEGORY_LABELS, type CategoryFilter } from '@/lib/categories'
+import { filterHref } from '@/lib/pagination'
 import { cn } from '@/lib/utils'
 
-interface CategoryFilterProps {
-  active: CategoryFilter
-  onChange: (next: CategoryFilter) => void
-}
-
-/**
- * "All" plus one control per real category. "All" clears the filter, and so
- * does clicking the category that is already active — both routes lead to the
- * same state, so the bar never disagrees with itself.
- */
-export function CategoryFilterBar({ active, onChange }: CategoryFilterProps) {
-  const controls = [
-    { key: 'all' as const, label: 'All' },
-    ...CATEGORIES.map((category) => ({ key: category, label: CATEGORY_LABELS[category] })),
-  ]
-
+export function CategoryFilterBar({ active }: { active: CategoryFilter }) {
   return (
-    <div
-      role="group"
-      aria-label="Filter by category"
-      className="category-filter flex flex-wrap gap-2"
-    >
-      {controls.map(({ key, label }) => {
-        const isActive = active === key
-
-        return (
-          <button
-            key={key}
-            type="button"
-            aria-pressed={isActive}
-            title={isActive && key !== 'all' ? 'Show all posts' : undefined}
-            onClick={() => onChange(isActive ? 'all' : key)}
-            className={cn(
-              'category-filter-button',
-              isActive && 'category-filter-button--active'
-            )}
-          >
-            {label}
-          </button>
-        )
-      })}
-    </div>
+    <nav aria-label="Filter by category" className="category-filter flex flex-wrap gap-2">
+      {(['all', ...CATEGORIES] as const).map(key => (
+        <Link
+          key={key}
+          href={filterHref(active, key)}
+          prefetch={false}
+          aria-current={active === key ? 'true' : undefined}
+          title={active === key && key !== 'all' ? 'Show all posts' : undefined}
+          className={cn('category-filter-button', active === key && 'category-filter-button--active')}
+        >
+          {key === 'all' ? 'All' : CATEGORY_LABELS[key]}
+        </Link>
+      ))}
+    </nav>
   )
 }

@@ -1,4 +1,5 @@
 import type { MetadataRoute } from 'next'
+import { archivePages } from '@/lib/pagination'
 import { getAllPosts } from '@/lib/posts'
 import { getAllBooks } from '@/lib/books'
 import { SITE_URL } from '@/lib/site'
@@ -14,7 +15,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: new Date(),
   }))
 
-  const posts = getAllPosts().map((post) => ({
+  const published = getAllPosts()
+  const archives = archivePages(published).slice(1)
+    .filter(entry => entry.posts.length > 0)
+    .map(entry => ({ url: SITE_URL + entry.href }))
+  const posts = published.map((post) => ({
     url: `${SITE_URL}/blog/${post.slug}/`,
     lastModified: new Date(post.publishedDate),
   }))
@@ -23,5 +28,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url: `${SITE_URL}/books/${book.slug}/`,
   }))
 
-  return [...staticPages, ...posts, ...books]
+  return [...staticPages, ...archives, ...posts, ...books]
 }

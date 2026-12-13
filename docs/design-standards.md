@@ -36,7 +36,14 @@ Shared layout and interaction styles live in `app/editorial.css` and
 | Accent and focus | `#C2410C` | `#F28C4B` |
 | Accent text on warm tints | `#9E3408` | `#F28C4B` |
 
-The homepage uses an unadorned page background. The active navigation, links
+The homepage introduction uses a transparent Amsterdam canal drawing served as
+`public/images/canal-ink.webp`. CSS renders it in monochrome (`grayscale`, plus
+`invert` with a screen blend in dark mode). The artwork sits beside the greeting on
+phones and in the space right of the biography in wider containers. Its
+absolute position preserves the text measure and the start of Latest Writing.
+Use an empty alt attribute because the text is complete without the image.
+
+The active navigation, links
 and interaction states use the orange accent. On tinted light surfaces, the
 existing darker orange is used for active navigation and filter text, hovered
 project titles and code annotations to maintain at least 4.5:1 contrast. Semantic category colors are
@@ -70,7 +77,7 @@ use the system monospace stack. The Books shelf retains its own spine fonts.
 | Page and article headline | 30px on phones, 36px from 640px, weight 600 |
 | Section heading | 20px, weight 600, sentence case |
 | Writing row title | 17px regular and 19.5px featured on phones, 18px and 22px from 640px, weight 600 |
-| Project card title | 16.5px, weight 600 |
+| Project title | 18px on Home, 20px on mobile Projects, 22px from 640px, weight 600 |
 | Introduction | 16px on phones, 16.5px from 640px, up to 56ch |
 | Writing excerpt | 14.5px regular, 15px featured. The featured description uses up to 62ch. |
 | Metadata, category and tags | 12.5px metadata, weight 550 category, 12px weight 500 tags |
@@ -250,32 +257,42 @@ separators are hidden from assistive technology.
 
 Writing and article topics use the existing restrained 12px, weight-500
 tags on the card surface, with a subtle outline and secondary ink. The home
-list omits topic tags. Filters are separate outlined buttons with a warm
-accent tint and `aria-pressed` for the selection. Clicking All or toggling the
-active category restores the full list.
+list omits topic tags. Category links retain the outlined treatment with
+a warm tint and `aria-current` for the selection. All and the active category
+both clear the filter. Changing categories starts on the first page.
+
+### Writing pagination
+
+Use the published order from `getAllPosts()`. Filter before slicing into
+groups of at most ten. Keep `/blog/` as the first page. Export subsequent
+pages at `/blog/page/2/` and category pages at paths such as
+`/blog/page/engineering/` and `/blog/page/engineering/2/`. Each archive
+has its own canonical URL. Include nonempty pages in the sitemap.
+
+Keep Previous and Next at the ends of the control and mark the current
+number with `aria-current="page"`. Hide pagination for a single page.
+Links target `#writing-list` so the filters stay visible below the sticky
+header. All entries and navigation are usable in the exported HTML.
 
 ---
 
 ## F. Projects
 
-Use two columns from 640px and one below that. Cards have a warm surface, a
-1px border, a 10px radius and 16px padding. The 48px icon tile sits above
-the title, with the external arrow in the opposite corner. The stretched link
-keeps one keyboard stop and the card shows the whole-surface focus outline.
+Home keeps the first two projects in source order. Use compact, linked
+previews in two columns from 640px and one below. Preserve the existing
+Selected projects heading, summary and archive link.
 
-Project icons must say what the product actually is. They are composed from the
-existing Lucide set in `components/project-icons.tsx`, pairing a subject glyph
-with a smaller accent badge, because one glyph alone does not carry the meaning.
+On Projects, use one layout for every entry. The left column takes 39%,
+the gap 5% and the preview 56%. Below 640px the preview sits above its
+copy. All preview buttons have the same 1.65:1 aspect ratio. Keep natural
+image proportions and show the full image in a native dialog. Test Escape,
+the close button and return of focus to the preview.
 
-- **Neyimiz Meşhur** — folded map + fork and knife: provinces, tasted.
-- **HuurCheck** — house + magnifier-with-check: housing, screened.
-- **owntown.lol** — map pin + trophy: places, ranked.
-- **OldByte** — computer + wrench: old computers, restored.
-
-Keep those concepts. Do not substitute a generic software, code, layers,
-sparkles or otherwise decorative icon, and do not give two projects the same
-icon. Icons use the theme tokens so the same glyphs follow both themes. No emoji, no 3D, no project logos unless supplied and
-approved.
+Use the real HuurCheck, owntown.lol and Neyimiz Meşhur site captures under
+`public/images/projects/`. Keep product marks in `components/project-icons.tsx`.
+OldByte pairs the Macintosh startup photo with a keyboard detail from that
+same image. Reuse the original file and link to the restoration article.
+Project data lives in `content/projects.ts` and styles in `app/products.css`.
 
 ---
 

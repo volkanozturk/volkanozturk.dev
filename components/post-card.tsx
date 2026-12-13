@@ -27,11 +27,11 @@ export function PostCardList({ posts, showTags = false, homepage = false }: {
 }) {
   return (
     <div className="writing-list">
-      {posts.map(({ slug, title, excerpt, summary, publishedDate, category, tags, minutes, thumbnail }, index) => {
+      {posts.map(({ slug, title, excerpt, summary, publishedDate, category, tags, minutes, thumbnail }) => {
         const blurb = (homepage && summary) || excerpt
         const titleId = `post-${slug}`
         return (
-          <article className={cn('article-row', homepage && index === 0 && 'article-row--lead')} key={slug}>
+          <article className="article-row" key={slug}>
             <Link
               href={`/blog/${slug}/`}
               prefetch={homepage ? undefined : false}

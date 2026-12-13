@@ -43,6 +43,11 @@ phones and in the space right of the biography in wider containers. Its
 absolute position preserves the text measure and the start of Latest Writing.
 Use an empty alt attribute because the text is complete without the image.
 
+The OldByte project preview is an AI-generated illustration, not a restoration
+photograph. Its full-resolution source is `docs/artwork/oldbyte-macintosh-ai.png`;
+the site serves the cropped `public/images/projects/oldbyte.webp`, and its alt
+text says it is AI-generated. The restoration article keeps the original photos.
+
 The active navigation, links
 and interaction states use the orange accent. On tinted light surfaces, the
 existing darker orange is used for active navigation and filter text, hovered

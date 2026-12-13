@@ -43,20 +43,6 @@ export const projects: Project[] = [
     },
   },
   {
-    slug: 'oldbyte',
-    title: 'OldByte',
-    description:
-      'A small vintage-computing project where I restore classic Macintosh computers and help them find new homes.',
-    url: 'https://www.etsy.com/shop/OldByte',
-    story: '/blog/bringing-old-macs-back-to-life/',
-    preview: {
-      src: '/images/articles/bringing-old-macs-back-to-life/actual-startup.webp',
-      alt: 'A restored Macintosh displaying its startup message.',
-      width: 988,
-      height: 1280,
-    },
-  },
-  {
     slug: 'neyimizmeshur',
     title: 'Neyimiz Meşhur',
     description:
@@ -65,6 +51,20 @@ export const projects: Project[] = [
     preview: {
       src: '/images/projects/neyimizmeshur.webp',
       alt: 'Neyimiz Meşhur’s city search and Turkish travel guide.',
+      width: 1250,
+      height: 830,
+    },
+  },
+  {
+    slug: 'oldbyte',
+    title: 'OldByte',
+    description:
+      'A small vintage-computing project where I restore classic Macintosh computers and help them find new homes.',
+    url: 'https://www.etsy.com/shop/OldByte',
+    story: '/blog/bringing-old-macs-back-to-life/',
+    preview: {
+      src: '/images/projects/oldbyte.webp',
+      alt: 'AI-generated illustration of a vintage Macintosh 128K on a desk, not a photo of a restored machine.',
       width: 1250,
       height: 830,
     },

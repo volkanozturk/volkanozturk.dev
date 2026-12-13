@@ -36,9 +36,9 @@ Shared layout and interaction styles live in `app/editorial.css` and
 | Accent and focus | `#C2410C` | `#F28C4B` |
 | Accent text on warm tints | `#9E3408` | `#F28C4B` |
 
-The homepage introduction uses a transparent canal-house miniature. Keep the
-full-resolution source in `docs/artwork/canal-houses.png` and serve only
-`public/images/canal-houses.webp`. The artwork sits beside the greeting on
+The homepage introduction uses a transparent Amsterdam canal drawing served as
+`public/images/canal-ink.webp`. CSS renders it in monochrome (`grayscale`, plus
+`invert` with a screen blend in dark mode). The artwork sits beside the greeting on
 phones and in the space right of the biography in wider containers. Its
 absolute position preserves the text measure and the start of Latest Writing.
 Use an empty alt attribute because the text is complete without the image.

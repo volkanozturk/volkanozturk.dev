@@ -14,7 +14,7 @@ export default function HomePage() {
   return (
     <>
       <section className="intro" aria-labelledby="intro-heading">
-        <Image src="/images/canal-houses.webp" alt="" width={640} height={320}
+        <Image src="/images/canal-ink.webp" alt="" width={640} height={320}
           className="intro-art" loading="eager" />
         <h1 id="intro-heading" className="intro-title">Hi, I&rsquo;m Volkan.</h1>
         <p className="intro-bio">

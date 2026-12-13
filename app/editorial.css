@@ -608,6 +608,8 @@ p {
 
 /* The drawing occupies unused space. Neither variant changes the text measure. */
 .intro-art {
+  filter: grayscale(1);
+  mix-blend-mode: multiply;
   position: absolute;
   pointer-events: none;
   right: 0;
@@ -616,7 +618,7 @@ p {
   height: auto;
   opacity: .9;
 }
-.dark .intro-art { opacity: .78; }
+.dark .intro-art { filter: grayscale(1) invert(1); mix-blend-mode: screen; opacity: .78; }
 @container (min-width: 670px) {
   .intro-art {
     font-size: 16.5px;

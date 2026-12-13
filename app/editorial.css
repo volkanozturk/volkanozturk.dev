@@ -597,12 +597,12 @@ p {
 .intro {
   position: relative;
   container-type: inline-size;
-  padding-bottom: 12px;
+  padding-bottom: 22px;
 }
 
 @media (min-width: 768px) {
   .intro {
-    padding-bottom: 16px;
+    padding-bottom: 26px;
   }
 }
 
@@ -660,6 +660,22 @@ p {
   }
 }
 
+/* Homepage welcome: a step above the article excerpts in size and ink.
+   The desktop measure stays 56ch-at-16.5px so the illustration keeps its width. */
+.intro .intro-bio {
+  font-size: 17px;
+  line-height: 1.62;
+  letter-spacing: -0.006em;
+  color: var(--ink-body);
+}
+
+@media (min-width: 640px) {
+  .intro .intro-bio {
+    max-width: calc(56ch * 16.5 / 17.5);
+    font-size: 17.5px;
+  }
+}
+
 /* ==========================================================================
    Section Headers & Shared Archive Link
    ========================================================================== */
@@ -713,6 +729,7 @@ p {
 
 .writing-section {
   padding-top: 20px;
+  border-top: 1px solid var(--border-subtle);
 }
 
 @media (min-width: 768px) {
@@ -937,6 +954,18 @@ p {
   .article-row--lead .article-excerpt {
     margin-top: 9px;
   }
+}
+
+/* Homepage excerpts sit quieter than the welcome above them (ink-muted is ≥4.8:1 in both schemes). */
+.writing-section .article-excerpt {
+  font-size: 14px;
+  line-height: 1.56;
+  color: var(--ink-muted);
+}
+
+.writing-section .article-row--lead .article-excerpt {
+  font-size: 14.5px;
+  line-height: 1.6;
 }
 
 /* Untouched 1:1 square cover illustrations */

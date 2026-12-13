@@ -98,25 +98,6 @@
   box-shadow: 0 1px 5px #0002;
 }
 .product-stage:is(:hover,:focus-visible) svg { color: var(--brand); }
-/* Pair the original portrait with a close detail from the same photograph. */
-[data-product="oldbyte"] .product-stage {
-  grid-template-columns: 1fr 1fr;
-  gap: 3px;
-  padding: 0;
-}
-[data-product="oldbyte"] .product-stage img {
-  height: 100%;
-  min-height: 0;
-  object-fit: cover;
-  border-radius: 0;
-}
-[data-product="oldbyte"] .product-stage::before {
-  content: '';
-  grid-column: 2;
-  grid-row: 1;
-  height: 100%;
-  background: url('/images/articles/bringing-old-macs-back-to-life/actual-startup.webp') left bottom / 175% auto no-repeat;
-}
 .product-dialog {
   padding: 0;
   margin: auto;

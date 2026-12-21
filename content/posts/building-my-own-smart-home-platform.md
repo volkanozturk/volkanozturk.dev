@@ -10,6 +10,8 @@ tags:
   - Home Dashboard
   - Side Projects
 thumbnail: /images/covers/building-my-own-smart-home-platform.webp
+cover: /images/covers/building-my-own-smart-home-platform-cover.webp
+coverAlt: "A house with a small computer at its centre, linked to symbols for power, lighting, temperature and water, with a solar panel on one side and an electric car charging on the other."
 draft: false
 ---
 

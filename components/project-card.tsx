@@ -8,7 +8,7 @@ import { ProjectPreview } from './project-preview'
 export function ProjectCardList({ projects, homepage = false }: { projects: Project[]; homepage?: boolean }) {
   return (
     <div className={homepage ? 'project-pair' : 'project-catalog'}>
-      {projects.map(({ slug, title, description, url, preview, story }) => {
+      {projects.map(({ slug, title, description, homeDescription, url, preview, story }) => {
         const media = (
           <Image
             src={preview.src}
@@ -26,11 +26,13 @@ export function ProjectCardList({ projects, homepage = false }: { projects: Proj
                   <ProductMark slug={slug} />{title}<ArrowUpRight className="outbound" aria-hidden />
                 </a>
               </h3>
-              <p>{description}</p>
-              <div className="product-links">
-                <span>{projectHost(url)}{!homepage && <ArrowUpRight aria-hidden />}</span>
-                {story && !homepage && <Link className="story-link" href={story}>Read story</Link>}
-              </div>
+              <p>{homepage ? homeDescription ?? description : description}</p>
+              {!homepage && (
+                <div className="product-links">
+                  <span>{projectHost(url)}<ArrowUpRight aria-hidden /></span>
+                  {story && <Link className="story-link" href={story}>Read story</Link>}
+                </div>
+              )}
             </div>
             {homepage ? <div className="product-stage">{media}</div> :
               <ProjectPreview title={title}>{media}</ProjectPreview>}

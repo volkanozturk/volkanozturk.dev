@@ -608,17 +608,14 @@ p {
 
 /* The drawing occupies unused space. Neither variant changes the text measure. */
 .intro-art {
-  filter: grayscale(1);
-  mix-blend-mode: multiply;
+  cursor: pointer;
+  aspect-ratio: 2;
   position: absolute;
-  pointer-events: none;
   right: 0;
   top: -14px;
   width: min(112px, 30%);
   height: auto;
-  opacity: .9;
 }
-.dark .intro-art { filter: grayscale(1) invert(1); mix-blend-mode: screen; opacity: .78; }
 @container (min-width: 670px) {
   .intro-art {
     font-size: 16.5px;
@@ -652,6 +649,17 @@ p {
   font-size: 16px;
   line-height: 1.68;
   color: var(--ink-body);
+}
+
+.intro-bio a {
+  text-decoration: underline;
+  text-decoration-color: var(--brand);
+  text-underline-offset: 3px;
+}
+
+.intro-bio a:hover,
+.intro-bio a:focus-visible {
+  color: var(--brand);
 }
 
 @media (min-width: 640px) {
@@ -949,13 +957,6 @@ p {
   }
 }
 
-.projects-intro {
-  margin-top: 8px;
-  max-width: 56ch;
-  font-size: 14.5px;
-  line-height: 1.55;
-  color: var(--ink-secondary);
-}
 
 /* ==========================================================================
    Footer — Understated Editorial Colophon
@@ -977,11 +978,6 @@ p {
   color: var(--ink-muted);
 }
 
-.footer-domain {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  color: var(--ink-muted);
-}
 
 /* ==========================================================================
    Reduced Motion
@@ -1003,5 +999,160 @@ p {
   .product-title a:hover .outbound {
     transform: none !important;
     transition: none !important;
+  }
+}
+.sidebar .reading {
+  margin: 38px 0 32px;
+  padding-top: 21px;
+  border-top: 1px solid var(--border-subtle);
+}
+.reading h2 {
+  font-size: 12px;
+  color: var(--ink-muted);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+.reading a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+}
+.reading img {
+  width: 44px;
+  border-radius: 2px;
+  box-shadow: 0 2px 6px #0002;
+  transition: transform 0.24s;
+}
+.reading a:hover img {
+  transform: rotate(-4deg) translateY(-2px);
+}
+.reading strong,
+.reading small {
+  display: block;
+}
+.reading strong {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.reading small {
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  margin-top: 5px;
+}
+.reading a:hover strong {
+  color: var(--brand);
+}
+main > .reading {
+  display: none;
+}
+.intro-art img {
+  width: 100%;
+  opacity: 0.94;
+  mix-blend-mode: multiply;
+}
+.dark .intro-art img {
+  filter: invert(1) hue-rotate(180deg);
+  mix-blend-mode: screen;
+  opacity: 0.85;
+}
+.intro-art svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.ripple {
+  animation: canal-drift 3.8s ease-in-out infinite alternate;
+}
+.ripple + path {
+  animation-delay: -2.2s;
+}
+@keyframes canal-drift {
+  from {
+    transform: translateX(-7px);
+    opacity: 0.2;
+  }
+  to {
+    transform: translateX(10px);
+    opacity: 0.85;
+  }
+}
+.intro-art :is(.lit, .moon, .dusk) {
+  opacity: 0;
+  transition: opacity 0.45s;
+}
+[data-sky='night'] :is(.moon, .lit),
+[data-sky='evening'] .dusk {
+  opacity: 1;
+}
+[data-sky='evening'] .lit {
+  opacity: 0.68;
+}
+.writing-section .article-title {
+  font-size: clamp(17px, 1.42vw, 20px);
+  letter-spacing: -0.025em;
+}
+.writing-section .article-link .cover-frame {
+  border-radius: 11px;
+  transition: transform 0.24s;
+}
+.writing-section .article-link:hover .cover-frame {
+  transform: translateY(-3px);
+}
+.writing-section .article-link .cover-frame img {
+  filter: saturate(0.78);
+}
+.local-time {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--ink-muted);
+  font-size: 12px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+.local-time svg {
+  width: 18px;
+  color: var(--brand);
+}
+@media (max-width: 1023px) {
+  main > .reading {
+    display: block;
+    border-top: 1px solid var(--border-subtle);
+    padding-top: 22px;
+    margin-top: 26px;
+  }
+  .reading h2 {
+    font-size: 15px;
+    color: var(--ink-primary);
+    font-weight: 600;
+  }
+  .reading strong {
+    font-size: 15px;
+  }
+  .reading small {
+    font-size: 13px;
+  }
+}
+.local-time a {
+  padding: 5px;
+}
+.reading img {
+  height: auto;
+  flex: none;
+}
+.reading a span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ripple {
+    animation: none;
+  }
+  .reading a:hover img,
+  .writing-section .article-link:hover .cover-frame {
+    transform: none;
   }
 }

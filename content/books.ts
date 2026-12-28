@@ -408,6 +408,7 @@ export const books: Book[] = [
   // ── Architecture & Systems ─────────────────────────────────────────────
   {
     slug: 'designing-data-intensive-applications',
+    readingStatus: 'reading',
     title: 'Designing Data-Intensive Applications',
     subtitle: 'The Big Ideas Behind Reliable, Scalable, and Maintainable Systems',
     authors: ['Martin Kleppmann', 'Chris Riccomini'],

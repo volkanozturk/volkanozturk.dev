@@ -2,6 +2,7 @@
 title: "Building My Own Smart Home Platform"
 slug: building-my-own-smart-home-platform
 category: life
+summary: "How I track solar power, electricity use and indoor air quality at home."
 excerpt: "A personal project that brings home energy, indoor climate and privacy-conscious home automation together, starting with a dashboard and a Raspberry Pi."
 publishedDate: 2026-12-21T22:00:00.000Z
 tags:

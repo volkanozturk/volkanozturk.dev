@@ -37,11 +37,21 @@ Shared layout and interaction styles live in `app/editorial.css` and
 | Accent text on warm tints | `#9E3408` | `#F28C4B` |
 
 The homepage introduction uses a transparent Amsterdam canal drawing served as
-`public/images/canal-ink.webp`. CSS renders it in monochrome (`grayscale`, plus
-`invert` with a screen blend in dark mode). The artwork sits beside the greeting on
+`public/images/canal-ink.webp`. Keep the original orange sun. In dark mode,
+use `invert(1) hue-rotate(180deg)` with screen blending to lighten the ink
+while retaining the warm hue. The biography links to the relocation story
+with a brand-colored underline offset by 3px. The artwork sits beside the greeting on
 phones and in the space right of the biography in wider containers. Its
 absolute position preserves the text measure and the start of Latest Writing.
-Use an empty alt attribute because the text is complete without the image.
+The image has empty alt text inside a labeled button. Click to cycle
+through day, evening and night. The initial scene follows Amsterdam time
+(07:00, 17:00 and 21:00). The theme preference remains independent.
+Disable moving reflections when reduced motion is requested.
+
+The left stroke of the V uses the brand color. Navigation icon strokes are
+1.45 units wide. The sidebar shows the first book marked as reading. Below
+1024px it appears after projects on Home. The footer has Dutch local time
+and a link to the KNMI weather forecast.
 
 The OldByte project preview is an AI-generated illustration, not a restoration
 photograph. Its full-resolution source is `docs/artwork/oldbyte-macintosh-ai.png`;
@@ -81,8 +91,8 @@ use the system monospace stack. The Books shelf retains its own spine fonts.
 |---|---|
 | Page and article headline | 30px on phones, 36px from 640px, weight 600 |
 | Section heading | 20px, weight 600, sentence case |
-| Writing row title | 17px regular and 19.5px featured on phones, 18px and 22px from 640px, weight 600 |
-| Project title | 18px on Home, 20px on mobile Projects, 22px from 640px, weight 600 |
+| Writing row title | Home uses clamp(17px, 1.42vw, 20px), archive uses 17px then 18px from 640px, weight 600 |
+| Project title | 17px through 600px and 19px above on Home, 20px on mobile Projects, 22px from 640px, weight 600 |
 | Introduction | 16px on phones, 16.5px from 640px, up to 56ch |
 | Writing excerpt | 14.5px regular, 15px featured. The featured description uses up to 62ch. |
 | Metadata, category and tags | 12.5px metadata, weight 550 category, 12px weight 500 tags |
@@ -284,8 +294,8 @@ header. All entries and navigation are usable in the exported HTML.
 ## F. Projects
 
 Home keeps the first two projects in source order. Use compact, linked
-previews in two columns from 640px and one below. Preserve the existing
-Selected projects heading, summary and archive link.
+rows with 120px previews, reduced to 23% at 600px and below. Preserve the
+Selected projects heading and archive link.
 
 On Projects, group entries under the shared 20px section heading: Digital
 Products first, then Creative Ventures. Each entry's `category` decides its
@@ -297,7 +307,7 @@ the close button and return of focus to the preview.
 
 Use the real Straatgoed, HuurCheck, owntown.lol and Neyimiz Meşhur site captures
 under `public/images/projects/`. New previews are 1250×830 WebP. The Projects
-card hides about the bottom 5% of a preview and the Home card the bottom third,
+card hides about the bottom 5% of a preview and the Home thumbnail crops to fit,
 so keep branding clear of those edges. Atlas & Wonder uses its original YouTube
 channel banner, cropped but not redrawn. Full-resolution sources of both are in
 `docs/artwork/`. Keep product marks in `components/project-icons.tsx`.

@@ -1,4 +1,6 @@
-import Image from 'next/image'
+import { Canal } from '@/components/dutch-time'
+import { ShelfPick } from '@/components/shelf-pick'
+import Link from 'next/link'
 import { getAllPosts } from '@/lib/posts'
 import { PostCardList } from '@/components/post-card'
 import { ProjectCardList } from '@/components/project-card'
@@ -14,13 +16,11 @@ export default function HomePage() {
   return (
     <>
       <section className="intro" aria-labelledby="intro-heading">
-        <Image src="/images/canal-ink.webp" alt="" width={640} height={320}
-          className="intro-art" loading="eager" />
+        <Canal />
         <h1 id="intro-heading" className="intro-title">Hi, I&rsquo;m Volkan.</h1>
         <p className="intro-bio">
-          I&rsquo;m a software engineer based in the Netherlands. I write about building
-          reliable software, the things I learn along the way, and everyday life&mdash;from
-          engineering challenges to starting a new chapter in another country.
+          I&rsquo;m a software engineer in the Netherlands. I write about building reliable
+          software and life after <Link href="/blog/from-istanbul-to-a-new-home/">moving here from Istanbul</Link>.
         </p>
       </section>
 
@@ -37,9 +37,9 @@ export default function HomePage() {
           ? { href: '/projects/', label: `View all ${projects.length} projects` } : undefined}>
           Selected projects
         </SectionHeading>
-        <p className="projects-intro">A few independent products and experiments I&rsquo;ve built.</p>
         <ProjectCardList projects={selected} homepage />
       </section>
+      <ShelfPick />
     </>
   )
 }

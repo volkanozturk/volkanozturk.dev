@@ -1,8 +1,17 @@
+import Image from 'next/image'
 import { Computer } from 'lucide-react'
 
-/** Product marks from HuurCheck's BrandMark and owntown's navigation. */
+/** Each project's own mark, taken from its site or channel. OldByte has none and uses an icon. */
 export function ProductMark({ slug }: { slug: string }) {
   if (slug === 'oldbyte') return <Computer className="product-mark" strokeWidth={1.5} aria-hidden />
+  if (slug === 'atlas-and-wonder') {
+    return <Image className="product-mark" src="/images/projects/atlas-and-wonder-mark.webp" width={132} height={132} alt="" />
+  }
+  if (slug === 'straatgoed') {
+    return (
+      <svg className="product-mark" viewBox="-6 -7 55 55" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect x="-6" y="-7" width="55" height="55" rx="11" fill="#faf8ee"/><path fill="#121e40" d="M0 39V13l6-6 6 6v26zm15 0V9h2V5h2V1h5v4h2v4h2v30zm16 0V16l6-6 6 6v23z"/><path stroke="#faf8ee" strokeWidth="3" strokeDasharray="4 4" d="M6 17v19M21.5 10v26M37 18v18"/></svg>
+    )
+  }
   if (slug === 'neyimizmeshur') {
     return (
       <svg className="product-mark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="-18 -14 100 100"><rect x="-18" y="-14" width="100" height="100" rx="20" fill="#f8f4ee"/><path fill="#d5633c" d="M29.5 70C13 67 3 55 3 36 3 25 5.5 15 10 7 14 12 18 18 20 25 16.5 38 19.5 54 29.5 70ZM34.5 70C51 67 61 55 61 36 61 25 58.5 15 54 7 50 12 46 18 44 25 47.5 38 44.5 54 34.5 70ZM32 3C37 10 41 18 41 28 41 40 36 50 32 60 28 50 23 40 23 28 23 18 27 10 32 3Z"/></svg>

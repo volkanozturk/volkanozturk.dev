@@ -7,9 +7,11 @@
   position: relative;
   min-width: 0;
 }
+[data-product="straatgoed"] { --stage: #e1e4f0; --night: #282c3f; }
 [data-product="huurcheck"] { --stage: #d7e9e1; --night: #203931; }
 [data-product="owntown"] { --stage: #f5e5d6; --night: #413127; }
 [data-product="neyimizmeshur"] { --stage: #f6e8d5; --night: #403226; }
+[data-product="atlas-and-wonder"] { --stage: #dfe9d6; --night: #2b3625; }
 .product-title a, .product-links, .product-links a, .product-dialog header {
   display: flex;
   align-items: center;
@@ -23,6 +25,7 @@
 }
 .product-mark { width: 25px; height: 25px; flex: none; }
 .project-catalog .product-mark { width: 33px; height: 33px; }
+[data-product="atlas-and-wonder"] .product-mark { border-radius: 7px; }
 .dark [data-product="huurcheck"] .product-mark { background: #e2eee8; border-radius: 7px; padding: 2px; }
 .product-title a { width: fit-content; gap: 7px; }
 .product-title .outbound, .product-links svg { width: 15px; height: 15px; color: var(--ink-muted); transition: transform .15s; }
@@ -58,7 +61,7 @@
 .project-pair .product-links { margin-top: auto; padding-top: 10px; }
 .project-pair .product:focus-within { outline: 2px solid var(--brand); outline-offset: 5px; }
 .project-pair .product-title a:focus-visible { outline: none; }
-.project-catalog { gap: 0; }
+.project-catalog { gap: 0; margin-top: 14px; }
 .project-catalog .product {
   align-items: center;
   grid-template-columns: 39% minmax(0,1fr);

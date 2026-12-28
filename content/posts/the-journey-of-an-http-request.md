@@ -2,6 +2,7 @@
 title: "The Journey of an HTTP Request: From Browser to Database"
 slug: the-journey-of-an-http-request
 category: engineering
+summary: "Follow a single request through DNS, the web server and the database."
 excerpt: "Follow one request through networking, Kubernetes, Java concurrency, connection pools and MySQL, and see where a production system actually waits."
 publishedDate: 2026-12-05T12:55:00.000Z
 tags:

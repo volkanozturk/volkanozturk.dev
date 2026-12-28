@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { Inter } from 'next/font/google'
+import { ShelfPick } from '@/components/shelf-pick'
 import { SiteShell } from '@/components/site-shell'
 import { ThemeScript } from '@/components/theme-script'
 import { Footer } from '@/components/footer'
@@ -56,7 +57,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <ThemeScript />
       </head>
       <body>
-        <SiteShell>
+        <SiteShell shelf={<ShelfPick />}>
           <main id="main-content" tabIndex={-1} className="main content-frame">
             {children}
           </main>

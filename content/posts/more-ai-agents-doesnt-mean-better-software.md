@@ -2,6 +2,7 @@
 title: "More AI Agents Doesn't Mean Better Software"
 slug: more-ai-agents-doesnt-mean-better-software
 category: engineering
+summary: "When a second reviewer helps, and how to keep its judgment independent."
 excerpt: "When a second AI agent can improve a software change, how to make its review independent, and what to measure before scaling the workflow."
 publishedDate: 2026-12-12
 tags:

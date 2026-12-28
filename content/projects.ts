@@ -19,6 +19,7 @@ export interface Project {
   title: string
   category: ProjectCategory
   description: string
+  homeDescription?: string
   /** Absolute URL. The card links out to it in a new tab. */
   url: string
   story?: string
@@ -29,6 +30,7 @@ export const projects: Project[] = [
   {
     slug: 'straatgoed',
     title: 'Straatgoed',
+    homeDescription: 'Everyday objects from Dutch streets, in 3D.',
     category: 'digital-products',
     description:
       'An interactive 3D catalogue of everyday objects from Dutch streets and the stories behind them.',

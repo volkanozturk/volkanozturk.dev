@@ -26,7 +26,7 @@ function NavLinks({ inline = false, onNavigate }: { inline?: boolean; onNavigate
             <Link href={href} onClick={onNavigate} aria-current={active ? 'page' : undefined}
               className={cn(linkClass, active && `${linkClass}--active`)}
             >
-              {!inline && <Icon className="nav-icon" strokeWidth={1.75} aria-hidden />}
+              {!inline && <Icon className="nav-icon" strokeWidth={1.45} aria-hidden />}
               {label}
             </Link>
           </li>
@@ -45,7 +45,7 @@ function Brand() {
   )
 }
 
-export function SiteShell({ children }: { children: React.ReactNode }) {
+export function SiteShell({ children, shelf }: { children: React.ReactNode, shelf: React.ReactNode }) {
   const pathname = usePathname()
   const [open, setOpen] = useState(false)
   const toggleRef = useRef<HTMLButtonElement>(null)
@@ -91,6 +91,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
             <p className="identity-domain">volkanozturk.dev</p>
           </div>
           <nav className="sidebar-nav" aria-label="Main"><NavLinks /></nav>
+          {shelf}
           <div className="sidebar-footer">
             <p className="sidebar-location">{LOCATION}</p>
             <div className="email-row"><EmailLink /><CopyEmailButton compact /></div>

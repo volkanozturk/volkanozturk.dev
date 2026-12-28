@@ -287,14 +287,20 @@ Home keeps the first two projects in source order. Use compact, linked
 previews in two columns from 640px and one below. Preserve the existing
 Selected projects heading, summary and archive link.
 
-On Projects, use one layout for every entry. The left column takes 39%,
-the gap 5% and the preview 56%. Below 640px the preview sits above its
-copy. All preview buttons have the same 1.65:1 aspect ratio. Keep natural
+On Projects, group entries under the shared 20px section heading: Digital
+Products first, then Creative Ventures. Each entry's `category` decides its
+section and source order decides its place. Use one layout for every entry. The
+left column takes 39%, the gap 5% and the preview 56%. Below 640px the preview
+sits above its copy. All preview buttons have the same 1.65:1 aspect ratio. Keep natural
 image proportions and show the full image in a native dialog. Test Escape,
 the close button and return of focus to the preview.
 
-Use the real HuurCheck, owntown.lol and Neyimiz Meşhur site captures under
-`public/images/projects/`. Keep product marks in `components/project-icons.tsx`.
+Use the real Straatgoed, HuurCheck, owntown.lol and Neyimiz Meşhur site captures
+under `public/images/projects/`. New previews are 1250×830 WebP. The Projects
+card hides about the bottom 5% of a preview and the Home card the bottom third,
+so keep branding clear of those edges. Atlas & Wonder uses its original YouTube
+channel banner, cropped but not redrawn. Full-resolution sources of both are in
+`docs/artwork/`. Keep product marks in `components/project-icons.tsx`.
 OldByte pairs the Macintosh startup photo with a keyboard detail from that
 same image. Reuse the original file and link to the restoration article.
 Project data lives in `content/projects.ts` and styles in `app/products.css`.

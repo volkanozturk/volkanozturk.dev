@@ -1,4 +1,6 @@
 import type { ComponentType } from 'react'
+import { DeterministicPipelineBoundaryFigure } from '@/components/figures/deterministic-pipeline-boundary-figure'
+import { DeterministicPipelineRecoveryFigure } from '@/components/figures/deterministic-pipeline-recovery-figure'
 import { KafkaLagFigure } from '@/components/figures/kafka-lag-figure'
 
 /**
@@ -10,6 +12,8 @@ import { KafkaLagFigure } from '@/components/figures/kafka-lag-figure'
  * SVG — themeable, responsive and translatable — instead of a flat image.
  */
 export const postFigures: Record<string, ComponentType> = {
+  'deterministic-pipeline-boundary': DeterministicPipelineBoundaryFigure,
+  'deterministic-pipeline-recovery': DeterministicPipelineRecoveryFigure,
   'kafka-lag': KafkaLagFigure,
 }
 

@@ -50,7 +50,7 @@ export const projects: Project[] = [
     url: 'https://www.huurcheck.net/',
     preview: {
       src: '/images/projects/huurcheck.webp',
-      alt: 'HuurCheck’s rent check form with address, rent and contract fields.',
+      alt: 'HuurCheck’s rent screening form beside an illustration of Dutch canal houses.',
       width: 1250,
       height: 830,
     },
@@ -64,9 +64,9 @@ export const projects: Project[] = [
     url: 'https://www.owntown.lol/',
     preview: {
       src: '/images/projects/owntown.webp',
-      alt: 'The owntown.lol live voting map of the Netherlands.',
-      width: 1150,
-      height: 840,
+      alt: 'The owntown.lol leaderboard and live voting map of Dutch municipalities.',
+      width: 1250,
+      height: 830,
     },
   },
   {

@@ -306,7 +306,9 @@ image proportions and show the full image in a native dialog. Test Escape,
 the close button and return of focus to the preview.
 
 Use the real Straatgoed, HuurCheck, owntown.lol and Neyimiz Meşhur site captures
-under `public/images/projects/`. New previews are 1250×830 WebP. The Projects
+under `public/images/projects/`. Capture HuurCheck with the canal houses and
+rent form side by side, and owntown.lol with its leaderboard and live map.
+Use the orange heart pin for owntown.lol. New previews are 1250×830 WebP. The Projects
 card hides about the bottom 5% of a preview and the Home thumbnail crops to fit,
 so keep branding clear of those edges. Atlas & Wonder uses its original YouTube
 channel banner, cropped but not redrawn. Full-resolution sources of both are in

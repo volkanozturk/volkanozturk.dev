@@ -19,10 +19,9 @@ export function ProductMark({ slug }: { slug: string }) {
   }
   if (slug === 'owntown') {
     return (
-      <svg className="product-mark" viewBox="0 0 32 32" aria-hidden="true">
-        <rect x="2" y="6" width="28" height="20" rx="6" fill="#fff" />
-        <path d="M2 13v-1a6 6 0 0 1 6-6h16a6 6 0 0 1 6 6v1Z" fill="#AE1C28" />
-        <path d="M2 19v1a6 6 0 0 0 6 6h16a6 6 0 0 0 6-6v-1Z" fill="#21468B" />
+      <svg className="product-mark" viewBox="0 0 32 36" aria-hidden="true">
+        <path fill="#FA621C" d="M16 36C12 33 1 23 1 15a15 15 0 1 1 30 0c0 8-11 18-15 21Z" />
+        <path fill="#fff" d="M16 24C-2 12 13 5 16 12c3-7 18 0 0 12Z" />
       </svg>
     )
   }
